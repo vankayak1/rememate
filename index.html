@@ -479,6 +479,11 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
 }
 .mate.combo>.mate-cta{display:none}
 .grab--cur{margin-bottom:8px}
+.cant{display:flex;align-items:center;gap:14px;min-height:64px;margin:0 0 10px;padding:8px 10px 8px 18px;border:1px solid rgba(28,72,56,.22);border-radius:24px;background:rgba(255,255,255,.5)}
+.cant-l{flex:1;font:600 19px/1 var(--font-display)}
+.cant button{width:48px;height:48px;border:0;border-radius:50%;background:var(--verde);color:var(--crema-claro);font:700 26px/1 var(--font-text);cursor:pointer}
+.cant button:disabled{opacity:.3;cursor:default}
+.cant output{min-width:34px;text-align:center;font:700 28px/1 var(--font-display)}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Store", "name": "Remé Mate", "description": "Mates y accesorios. Envíos a todo el país.", "address": {"@type": "PostalAddress", "addressLocality": "Avellaneda", "addressRegion": "Buenos Aires", "addressCountry": "AR"}, "areaServed": "Argentina", "sameAs": ["https://www.instagram.com/reme.mate/"]}
@@ -722,6 +727,36 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
   </div>
 </dialog>
 
+<dialog id="acc" aria-labelledby="acc-title">
+  <div class="sheet-in">
+    <div class="grip" aria-hidden="true"></div>
+    <button type="button" class="cerrar glass" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="sh-head">
+      <div class="sh-foto"><img src="" alt="" width="640" height="800"></div>
+      <div class="sh-t">
+        <h2 id="acc-title"></h2>
+        <p id="acc-uni"></p>
+      </div>
+    </div>
+    <div class="cant" role="group" aria-label="Cantidad">
+      <span class="cant-l">Cantidad</span>
+      <button type="button" id="acc-menos" aria-label="Quitar una">−</button>
+      <output id="acc-n" aria-live="polite">1</output>
+      <button type="button" id="acc-mas" aria-label="Agregar una">+</button>
+    </div>
+    <fieldset class="opc">
+      <legend class="sr">Cómo lo recibís</legend>
+      <input class="sr" type="radio" name="ae" id="ae0" value="0" checked>
+      <label class="pill pill--s" for="ae0"><span class="pill-t">Envío</span></label>
+      <input class="sr" type="radio" name="ae" id="ae1" value="1">
+      <label class="pill pill--s" for="ae1"><span class="pill-t">Retiro en persona</span></label>
+    </fieldset>
+    <div class="tot"><span class="tot-l">Total</span><output class="tot-p" id="acc-tot" aria-live="polite"></output></div>
+    <a class="btn btn--block" id="acc-cta" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <p class="ayuda">Se abre WhatsApp con tu pedido escrito.</p>
+  </div>
+</dialog>
+
 <script>
 (function(){
   var root=document.documentElement; root.classList.add('js');
@@ -860,8 +895,39 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
     });
   });
 
+  // accesorios: elegir cantidad antes de ir a WhatsApp
+  var acc=document.getElementById('acc'), ac=null;
+  function pintarAcc(){
+    var total=ac.precio*ac.n, ret=acc.querySelector('input[name=ae]:checked').value==='1';
+    acc.querySelector('#acc-n').textContent=ac.n;
+    acc.querySelector('#acc-menos').disabled=ac.n<=1;
+    acc.querySelector('#acc-mas').disabled=ac.n>=20;
+    acc.querySelector('#acc-tot').textContent=fmt(total);
+    var L=['Hola Remé Mate! Quiero hacer un pedido:','• Producto: '+ac.nombre,'• Cantidad: '+ac.n+' (c/u '+fmt(ac.precio)+')','• Entrega: '+(ret?'retiro en persona':'envío'),'• Total: '+fmt(total)+(ret?'':' + envío'),'','Mi nombre:'];
+    if(!ret)L.push('Mi localidad y código postal:');
+    acc.querySelector('#acc-cta').href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
+  }
+  document.querySelectorAll('.mate--link.prod:not(.combo)').forEach(function(card){
+    card.setAttribute('aria-label',card.getAttribute('aria-label').replace('Pedir por WhatsApp','Elegir cantidad'));
+    card.addEventListener('click',function(e){
+      e.preventDefault();
+      var precio=+card.querySelector('.mate-bar p').firstChild.textContent.replace(/\D/g,'');
+      ac={nombre:card.getAttribute('aria-label').split(', $')[0],precio:precio,n:1};
+      var f=card.querySelector('img'), img=acc.querySelector('.sh-foto img');
+      img.srcset=f.getAttribute('srcset')||''; img.src=f.getAttribute('src'); img.alt=f.alt;
+      acc.querySelector('#acc-title').textContent=card.querySelector('h3').textContent;
+      acc.querySelector('#acc-uni').textContent=fmt(precio)+' cada uno';
+      acc.querySelector('#ae0').checked=true;
+      pintarAcc(); acc.showModal();
+      requestAnimationFrame(function(){acc.classList.add('abierto');});
+    });
+  });
+  acc.querySelector('#acc-menos').addEventListener('click',function(){if(ac.n>1){ac.n--;pintarAcc();}});
+  acc.querySelector('#acc-mas').addEventListener('click',function(){if(ac.n<20){ac.n++;pintarAcc();}});
+  acc.addEventListener('change',pintarAcc);
+
   var info=document.getElementById('info');
-  [dlg,info].forEach(function(d){
+  [dlg,info,acc].forEach(function(d){
     d.addEventListener('close',function(){d.classList.remove('abierto');});
     d.addEventListener('click',function(e){if(e.target===d)d.close();});
     d.querySelector('.cerrar').addEventListener('click',function(){d.close();});
