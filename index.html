@@ -412,17 +412,8 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
 .cats .fchip{flex:none}
 /* fotos recortadas (sin texto): el mate queda arriba, se encuadra más alto */
 .mate>img[src*="sin-texto"]{object-position:50% 30%!important}
-/* botón flotante de WhatsApp */
-.wa-fab{position:fixed;z-index:25;right:max(16px,calc(50% - 280px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .15s ease}
-.wa-fab:hover{transform:scale(1.06)}
-.wa-fab:active{transform:scale(.95)}
-.wa-fab:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
-@media (max-width:699px) and (max-height:700px){.wa-fab{width:50px;height:50px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 62px)}.wa-fab svg{width:26px;height:26px}}
-
 /* ===== TABLET Y COMPUTADORA (el celu no cambia) ===== */
 @media (min-width:700px){
-  .wa-fab{right:28px;bottom:28px;width:64px;height:64px}
-  .wa-fab svg{width:34px;height:34px}
   .cats{flex-wrap:wrap;overflow:visible}
   .sel{flex:0 0 220px}
   .dock{max-width:420px}
@@ -484,6 +475,62 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
 .cant button{width:48px;height:48px;border:0;border-radius:50%;background:var(--verde);color:var(--crema-claro);font:700 26px/1 var(--font-text);cursor:pointer}
 .cant button:disabled{opacity:.3;cursor:default}
 .cant output{min-width:34px;text-align:center;font:700 28px/1 var(--font-display)}
+
+/* barra única: con productos cargados muestra el pedido y el total */
+.dock .btn{gap:8px;white-space:nowrap}
+.dock .sec{white-space:nowrap}
+.dock #d-ped:not([hidden])~*,.dock:has(#d-ped:not([hidden])) .sec{flex:none;font-size:15px;padding:0 10px}
+#cb-cta{position:sticky;bottom:0;z-index:3}
+.dock .cuenta{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--crema-claro);color:var(--verde);font:700 14px/1 var(--font-display)}
+.dock.sumo{animation:sumo .45s ease}
+@keyframes sumo{40%{scale:1.05}}
+.aviso{margin:0 0 10px;text-align:center;font-weight:800;font-size:14px;color:var(--verde-2)}
+
+/* ficha de combo */
+.cb-foto{display:block;width:100%;max-height:26vh;object-fit:contain;margin:0 0 12px;border-radius:22px}
+.cb h2{margin:4px 0 2px;padding-right:52px;font:700 28px/1.05 var(--font-display)}
+.cb-sub{margin:0 0 10px;font-weight:700;color:var(--verde-2)}
+.piezas{margin:0 0 10px;padding:0;list-style:none;border:1px solid rgba(28,72,56,.18);border-radius:22px;background:rgba(255,255,255,.5);overflow:hidden}
+.piezas li{display:flex;align-items:center;gap:12px;padding:5px 14px 5px 6px}
+.piezas li+li{border-top:1px solid rgba(28,72,56,.14)}
+.piezas img{flex:none;width:36px;height:40px;object-fit:cover;border-radius:12px}
+.piezas span{flex:1;font-weight:800;font-size:15px;line-height:1.25}
+.piezas em{font:600 15px/1 var(--font-display);font-style:normal;color:var(--verde-2)}
+.ahorro{display:flex;justify-content:space-between;gap:12px;margin:0 2px 10px;font-weight:800;font-size:14.5px;color:var(--verde-2)}
+.ahorro s{font-weight:700}
+
+/* tu pedido */
+.ped h2{margin:4px 0 12px;padding-right:52px;font:700 28px/1.05 var(--font-display)}
+.lineas{margin:0 0 12px;padding:0;list-style:none}
+.linea{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(28,72,56,.16)}
+.linea>img{flex:none;width:60px;height:72px;object-fit:cover;border-radius:14px}
+.linea-t{flex:1;min-width:0}
+.linea-t b{display:block;font:600 17px/1.2 var(--font-display)}
+.linea-t small{display:block;font:700 13px/1.35 var(--font-text);color:var(--verde-2);overflow-wrap:anywhere}
+.linea-f{display:flex;align-items:center;gap:8px;margin-top:8px}
+.linea-f button{width:36px;height:36px;border:0;border-radius:50%;background:var(--verde);color:var(--crema-claro);font:700 20px/1 var(--font-text);cursor:pointer}
+.linea-f button:disabled{opacity:.3;cursor:default}
+.linea-f output{min-width:22px;text-align:center;font:700 19px/1 var(--font-display)}
+.linea-f .quitar{width:auto;padding:0 6px;border-radius:8px;background:none;color:var(--verde-2);font:800 13px var(--font-text);text-decoration:underline}
+.linea-f .linea-p{margin-left:auto;font:700 18px/1 var(--font-display)}
+.vaciar{display:block;margin:10px auto 0;min-height:36px;border:0;background:none;color:var(--verde-2);font:800 13.5px var(--font-text);text-decoration:underline;cursor:pointer}
+.vacio{margin:0 0 14px;font-weight:700;color:var(--verde-2)}
+.info-wa{margin-top:10px;margin-right:8px}
+
+/* armá tu combo */
+.arma-card{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:0;border-radius:24px;background:var(--verde);color:var(--crema-claro);text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(28,72,56,.28)}
+.arma-card b{display:block;font:600 19px/1.15 var(--font-display)}
+.arma-card small{display:block;margin-top:3px;font:700 13.5px/1.3 var(--font-text)}
+.arma-card i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--crema-claro);color:var(--verde);font:700 26px/1 var(--font-text);font-style:normal}
+.paso{margin:0 0 8px;font:600 17px/1.2 var(--font-display)}
+.mates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:0;border:0;min-width:0}
+.mates label{display:flex;flex-direction:column;height:100%;padding:5px 5px 8px;border:2px solid rgba(28,72,56,.18);border-radius:18px;background:rgba(255,255,255,.5);text-align:center;cursor:pointer}
+.mates img{display:block;width:100%;height:82px;object-fit:cover;object-position:50% 45%;border-radius:12px}
+.mates span{margin-top:5px;font-weight:800;font-size:12.5px;line-height:1.2}
+.mates small{font-weight:700;font-size:11px;color:var(--verde-2)}
+.mates input:checked+label{border-color:var(--verde);background:var(--menta)}
+.mates input:focus-visible+label{outline:3px solid var(--verde);outline-offset:2px}
+.pie{position:sticky;bottom:-18px;z-index:3;margin:0 -18px -18px;padding:10px 18px 18px;background:#F3F2CF;border-top:1px solid rgba(28,72,56,.16)}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Store", "name": "Remé Mate", "description": "Mates y accesorios. Envíos a todo el país.", "address": {"@type": "PostalAddress", "addressLocality": "Avellaneda", "addressRegion": "Buenos Aires", "addressCountry": "AR"}, "areaServed": "Argentina", "sameAs": ["https://www.instagram.com/reme.mate/"]}
@@ -522,25 +569,26 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
     <button type="button" class="fchip glass" data-f="encargo" aria-pressed="false">Por encargo</button>
   </div>
   <div class="grid">
-    <a class="mate mate--link prod combo" data-cat="combo" style="--i:0;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Completo%20(mate%20camionero%20algarrobo%2C%20bombilla%20pico%20de%20loro%2C%20termo%20de%201%20litro%20y%20matera%20de%20eco%20cuero)%20a%20%2472.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Combo Completo: mate camionero algarrobo, bombilla pico de loro, termo de 1 litro y matera de eco cuero, $72.999. Pedir por WhatsApp">
+    <button type="button" class="arma-card" id="arma-card"><span><b>Armá tu combo</b><small>El mate que quieras con bombilla y termo. Ahorrás desde $3.998.</small></span><i aria-hidden="true">+</i></button>
+    <a class="mate mate--link prod combo" data-cat="combo" style="--i:0;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Completo%20(mate%20camionero%20algarrobo%2C%20bombilla%20pico%20de%20loro%2C%20termo%20de%201%20litro%20y%20matera%20de%20eco%20cuero)%20a%20%2472.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" data-combo="completo" aria-label="Combo Completo: mate camionero algarrobo, bombilla pico de loro, termo de 1 litro y matera de eco cuero, $72.999. Ver combo">
       <img src="img/combo-completo-c-640.jpg" srcset="img/combo-completo-c-640.jpg 640w, img/combo-completo-c-1000.jpg 1050w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1050" height="1000" alt="Combo Completo: mate camionero algarrobo, bombilla pico de loro, termo de 1 litro y matera de eco cuero" decoding="async">
       <span class="chip glass glass--foto">4 piezas</span>
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
       <div class="mate-bar"><h3>Combo Completo</h3><p>$72.999 <small>4 piezas</small></p></div>
     </a>
-    <a class="mate mate--link prod combo" data-cat="combo" style="--i:1;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Cebador%20(mate%20camionero%20algarrobo%2C%20bombilla%20pico%20de%20loro%20y%20termo%20de%201%20litro)%20a%20%2449.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Combo Cebador: mate camionero algarrobo, bombilla pico de loro y termo de 1 litro, $49.999. Pedir por WhatsApp">
+    <a class="mate mate--link prod combo" data-cat="combo" style="--i:1;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Cebador%20(mate%20camionero%20algarrobo%2C%20bombilla%20pico%20de%20loro%20y%20termo%20de%201%20litro)%20a%20%2449.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" data-combo="cebador" aria-label="Combo Cebador: mate camionero algarrobo, bombilla pico de loro y termo de 1 litro, $49.999. Ver combo">
       <img src="img/combo-cebador-c-640.jpg" srcset="img/combo-cebador-c-640.jpg 640w, img/combo-cebador-c-1000.jpg 1050w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1050" height="1000" alt="Combo Cebador: mate camionero algarrobo, bombilla pico de loro y termo de 1 litro" decoding="async">
       <span class="chip glass glass--foto">3 piezas</span>
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
       <div class="mate-bar"><h3>Combo Cebador</h3><p>$49.999 <small>3 piezas</small></p></div>
     </a>
-    <a class="mate mate--link prod combo" data-cat="combo" style="--i:2;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Premium%20(mate%20imperial%20animal%20print%2C%20bombill%C3%B3n%20de%20alpaca%20y%20bronce%2C%20termo%20de%201%20litro%20y%20matera%20de%20eco%20cuero)%20a%20%24104.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Combo Premium: mate imperial animal print, bombillón de alpaca y bronce, termo de 1 litro y matera de eco cuero, $104.999. Pedir por WhatsApp">
+    <a class="mate mate--link prod combo" data-cat="combo" style="--i:2;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Premium%20(mate%20imperial%20animal%20print%2C%20bombill%C3%B3n%20de%20alpaca%20y%20bronce%2C%20termo%20de%201%20litro%20y%20matera%20de%20eco%20cuero)%20a%20%24104.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" data-combo="premium" aria-label="Combo Premium: mate imperial animal print, bombillón de alpaca y bronce, termo de 1 litro y matera de eco cuero, $104.999. Ver combo">
       <img src="img/combo-premium-animal-c-640.jpg" srcset="img/combo-premium-animal-c-640.jpg 640w, img/combo-premium-animal-c-1000.jpg 1050w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1050" height="1000" alt="Combo Premium: mate imperial animal print, bombillón de alpaca y bronce, termo de 1 litro y matera de eco cuero" decoding="async">
       <span class="chip glass glass--foto">4 piezas</span>
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
       <div class="mate-bar"><h3>Combo Premium</h3><p>$104.999 <small>4 piezas</small></p></div>
     </a>
-    <a class="mate mate--link prod combo" data-cat="combo" style="--i:3;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Para%20Llevar%20(termo%20de%201%20litro%20y%20matera%20de%20eco%20cuero)%20a%20%2440.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Combo Para Llevar: termo de 1 litro y matera de eco cuero, $40.999. Pedir por WhatsApp">
+    <a class="mate mate--link prod combo" data-cat="combo" style="--i:3;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Para%20Llevar%20(termo%20de%201%20litro%20y%20matera%20de%20eco%20cuero)%20a%20%2440.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" data-combo="llevar" aria-label="Combo Para Llevar: termo de 1 litro y matera de eco cuero, $40.999. Ver combo">
       <img src="img/combo-para-llevar-c-640.jpg" srcset="img/combo-para-llevar-c-640.jpg 640w, img/combo-para-llevar-c-1000.jpg 1050w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1050" height="1000" alt="Combo Para Llevar: termo de 1 litro y matera de eco cuero" decoding="async">
       <span class="chip glass glass--foto">2 piezas</span>
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
@@ -606,22 +654,22 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
         <button type="button" class="mate-cta" data-open="imperial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Encargar Imperial acero</span></button>
         <div class="mate-bar"><h3>Imperial acero</h3><p></p></div>
       </article>
-    <a class="mate mate--link prod" data-cat="bombilla" style="--i:10;--d:5.4s;--op:50% 62%" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20pedir%20una%20bombilla%20pico%20de%20loro%20de%20acero%20inoxidable%20%28%2410.999%29.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Bombilla pico de loro de acero inoxidable, $10.999. Pedir por WhatsApp">
+    <a class="mate mate--link prod" data-prod="pico" data-cat="bombilla" style="--i:10;--d:5.4s;--op:50% 62%" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20pedir%20una%20bombilla%20pico%20de%20loro%20de%20acero%20inoxidable%20%28%2410.999%29.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Bombilla pico de loro de acero inoxidable, $10.999. Pedir por WhatsApp">
       <img src="img/bombilla-pico-loro-640.jpg" srcset="img/bombilla-pico-loro-640.jpg 640w, img/bombilla-pico-loro-1000.jpg 1000w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1000" height="1214" alt="Bombilla pico de loro de acero apoyada en un termo" loading="lazy" decoding="async">
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
       <div class="mate-bar"><h3>Bombilla pico de loro</h3><p>$10.999 <small>acero inox</small></p></div>
     </a>
-    <a class="mate mate--link prod" data-cat="bombilla" style="--i:11;--d:5.4s;--op:50% 45%" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20pedir%20un%20bombill%C3%B3n%20de%20alpaca%20y%20bronce%20%28%2424.999%29.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Bombillón de alpaca y bronce, $24.999. Pedir por WhatsApp">
+    <a class="mate mate--link prod" data-prod="bombillon" data-cat="bombilla" style="--i:11;--d:5.4s;--op:50% 45%" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20pedir%20un%20bombill%C3%B3n%20de%20alpaca%20y%20bronce%20%28%2424.999%29.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Bombillón de alpaca y bronce, $24.999. Pedir por WhatsApp">
       <img src="img/bombillon-640.jpg" srcset="img/bombillon-640.jpg 640w, img/bombillon-1000.jpg 1000w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1000" height="1251" alt="Bombillón de alpaca y bronce con detalles labrados" loading="lazy" decoding="async">
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
       <div class="mate-bar"><h3>Bombillón</h3><p>$24.999 <small>alpaca</small></p></div>
     </a>
-    <a class="mate mate--link prod prod--entera" data-cat="termo" style="--i:12;--d:5.4s;--op:50% 50%" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20pedir%20un%20termo%20media%20manija%20de%20acero%20de%201%20litro%20%28%2419.999%29.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Termo media manija de acero de 1 litro, $19.999. Pedir por WhatsApp">
+    <a class="mate mate--link prod prod--entera" data-prod="termo" data-cat="termo" style="--i:12;--d:5.4s;--op:50% 50%" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20pedir%20un%20termo%20media%20manija%20de%20acero%20de%201%20litro%20%28%2419.999%29.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Termo media manija de acero de 1 litro, $19.999. Pedir por WhatsApp">
       <img src="img/termo-640.jpg" srcset="img/termo-640.jpg 640w, img/termo-1000.jpg 1000w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1000" height="1241" alt="Termo de acero de 1 litro con media manija negra" loading="lazy" decoding="async">
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
       <div class="mate-bar"><h3>Termo media manija</h3><p>$19.999 <small>acero 1 L</small></p></div>
     </a>
-    <a class="mate mate--link prod prod--entera" data-cat="matera" style="--i:13;--d:5.4s;--op:50% 50%" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20pedir%20una%20matera%20de%20eco%20cuero%20%28%2424.999%29.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Matera de eco cuero, $24.999. Pedir por WhatsApp">
+    <a class="mate mate--link prod prod--entera" data-prod="matera" data-cat="matera" style="--i:13;--d:5.4s;--op:50% 50%" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20pedir%20una%20matera%20de%20eco%20cuero%20%28%2424.999%29.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" aria-label="Matera de eco cuero, $24.999. Pedir por WhatsApp">
       <img src="img/matera-640.jpg" srcset="img/matera-640.jpg 640w, img/matera-1000.jpg 1000w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1000" height="1216" alt="Matera negra de eco cuero con costuras claras y manija" loading="lazy" decoding="async">
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
       <div class="mate-bar"><h3>Matera</h3><p>$24.999 <small>eco cuero</small></p></div>
@@ -629,11 +677,11 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
   </div>
 </main>
 </div>
-<nav class="dock glass" aria-label="Más opciones">
+<nav class="dock glass" aria-label="Tu pedido y ayuda">
   <button type="button" class="sec" data-info>Cómo funciona</button>
-  <a class="btn" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Tengo%20una%20consulta%3A" target="_blank" rel="noopener">Escribinos</a>
+  <a class="btn" id="d-wa" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Tengo%20una%20consulta%3A" target="_blank" rel="noopener">Escribinos</a>
+  <button type="button" class="btn" id="d-ped" hidden>Tu pedido <span class="cuenta" id="d-n"></span> <span id="d-tot"></span></button>
 </nav>
-<a class="wa-fab" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.84 9.84 0 0 0 19.07 4.9 9.83 9.83 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg></a>
 <dialog id="info" aria-labelledby="info-t">
   <div class="sheet-in info">
     <div class="grip" aria-hidden="true"></div>
@@ -642,7 +690,7 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
     <div class="info-body">
     <ol class="lista">
       <li><span class="n" aria-hidden="true">1</span><div><b>Elegí tu mate</b><span>En stock o por encargo, con bombilla, curado y grabado si querés.</span></div></li>
-      <li><span class="n" aria-hidden="true">2</span><div><b>Escribinos por WhatsApp</b><span>El mensaje sale armado con tu pedido.</span></div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><b>Sumalo a tu pedido</b><span>Juntá todo y mandalo en un solo mensaje de WhatsApp.</span></div></li>
       <li><span class="n" aria-hidden="true">3</span><div><b>Lo apartamos o lo pedimos</b><span>Si está en stock, lo comprás en el momento. Si no, lo encargamos con una seña del 50%.</span></div></li>
     </ol>
     <div class="faq">
@@ -660,6 +708,7 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
         </ol>
       </details>
     </div>
+    <a class="btn btn--s info-wa" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Tengo%20una%20consulta%3A" target="_blank" rel="noopener">Escribinos</a>
     </div>
   </div>
 </dialog>
@@ -692,20 +741,6 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
       <label class="pill" for="sb1"><span class="pill-t">Con bombilla <em class="oferta">Oferta</em></span><span class="pill-p" id="sp1"></span></label>
     </fieldset>
     <p class="nota">La bombilla es pico de loro de acero inoxidable.</p>
-    <fieldset class="opc" id="sent">
-      <legend class="sr">Cómo lo recibís</legend>
-      <input class="sr" type="radio" name="se" id="se0" value="0" checked>
-      <label class="pill pill--s" for="se0"><span class="pill-t">Envío</span></label>
-      <input class="sr" type="radio" name="se" id="se1" value="1">
-      <label class="pill pill--s" for="se1"><span class="pill-t">Retiro en persona</span></label>
-    </fieldset>
-    <fieldset class="opc" id="spayf" hidden>
-      <legend class="sr">Cómo pagás</legend>
-      <input class="sr" type="radio" name="sm" id="sm0" value="0" checked>
-      <label class="pill pill--s" for="sm0"><span class="pill-t">Transferencia</span></label>
-      <input class="sr" type="radio" name="sm" id="sm1" value="1">
-      <label class="pill pill--s" for="sm1"><span class="pill-t">Efectivo al retirar</span></label>
-    </fieldset>
     <div class="grab grab--cur">
       <input class="sr" type="checkbox" id="scur">
       <label class="pill-out" for="scur"><span class="box" aria-hidden="true"></span><span class="pill-t">Ya curado</span><span class="pill-m">+$5.000</span></label>
@@ -719,9 +754,8 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
       </div>
     </div>
     <div class="tot"><span class="tot-l">Total</span><output class="tot-p" id="stot" aria-live="polite"></output></div>
-    <div class="pagobox" id="pago" aria-live="polite"></div>
-    <a class="btn btn--block" id="scta" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a>
-    <p class="ayuda" id="ayuda">Se abre WhatsApp con tu pedido escrito. Envío a todo el país, cotizado con tu código postal.</p>
+    <button type="button" class="btn btn--block" id="scta">Agregar a mi pedido</button>
+    <p class="ayuda" id="ayuda"></p>
   </div>
 </dialog>
 
@@ -742,16 +776,95 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
       <output id="acc-n" aria-live="polite">1</output>
       <button type="button" id="acc-mas" aria-label="Agregar una">+</button>
     </div>
-    <fieldset class="opc">
-      <legend class="sr">Cómo lo recibís</legend>
-      <input class="sr" type="radio" name="ae" id="ae0" value="0" checked>
-      <label class="pill pill--s" for="ae0"><span class="pill-t">Envío</span></label>
-      <input class="sr" type="radio" name="ae" id="ae1" value="1">
-      <label class="pill pill--s" for="ae1"><span class="pill-t">Retiro en persona</span></label>
-    </fieldset>
     <div class="tot"><span class="tot-l">Total</span><output class="tot-p" id="acc-tot" aria-live="polite"></output></div>
-    <a class="btn btn--block" id="acc-cta" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-    <p class="ayuda">Se abre WhatsApp con tu pedido escrito.</p>
+    <button type="button" class="btn btn--block" id="acc-cta">Agregar a mi pedido</button>
+  </div>
+</dialog>
+
+<dialog id="combo" aria-labelledby="cb-t">
+  <div class="sheet-in cb">
+    <div class="grip" aria-hidden="true"></div>
+    <button type="button" class="cerrar glass" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="cb-t"></h2>
+    <p class="cb-sub" id="cb-sub"></p>
+    <img class="cb-foto" id="cb-foto" src="" alt="" width="1050" height="1000">
+    <ul class="piezas" id="cb-piezas"></ul>
+    <p class="ahorro"><span>Por separado <s id="cb-sep"></s></span><span id="cb-ah"></span></p>
+    <div class="grab" id="cb-curf">
+      <input class="sr" type="checkbox" id="cb-cur">
+      <label class="pill-out" for="cb-cur"><span class="box" aria-hidden="true"></span><span class="pill-t">Mate ya curado</span><span class="pill-m">+$5.000</span></label>
+    </div>
+    <div class="tot"><span class="tot-l">Total</span><output class="tot-p" id="cb-tot" aria-live="polite"></output></div>
+    <button type="button" class="btn btn--block" id="cb-cta">Agregar a mi pedido</button>
+  </div>
+</dialog>
+
+<dialog id="arma" aria-labelledby="ar-t">
+  <div class="sheet-in ped">
+    <div class="grip" aria-hidden="true"></div>
+    <button type="button" class="cerrar glass" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="ar-t">Armá tu combo.</h2>
+    <p class="paso">Elegí el mate</p>
+    <fieldset class="mates" id="ar-mates"><legend class="sr">Mate</legend></fieldset>
+    <p class="paso">Con termo de 1 litro y</p>
+    <fieldset class="opc">
+      <legend class="sr">Bombilla</legend>
+      <input class="sr" type="radio" name="ab" id="ab0" value="0" checked>
+      <label class="pill pill--s" for="ab0"><span class="pill-t">Bombilla pico de loro</span></label>
+      <input class="sr" type="radio" name="ab" id="ab1" value="1">
+      <label class="pill pill--s" for="ab1"><span class="pill-t">Bombillón +$11.000</span></label>
+    </fieldset>
+    <fieldset class="opc">
+      <legend class="sr">Matera</legend>
+      <input class="sr" type="radio" name="am" id="am0" value="0" checked>
+      <label class="pill pill--s" for="am0"><span class="pill-t">Sin matera</span></label>
+      <input class="sr" type="radio" name="am" id="am1" value="1">
+      <label class="pill pill--s" for="am1"><span class="pill-t">Con matera +$23.000</span></label>
+    </fieldset>
+    <div class="grab grab--cur">
+      <input class="sr" type="checkbox" id="ar-cur">
+      <label class="pill-out" for="ar-cur"><span class="box" aria-hidden="true"></span><span class="pill-t">Mate ya curado</span><span class="pill-m">+$5.000</span></label>
+    </div>
+    <div class="grab">
+      <input class="sr" type="checkbox" id="ar-g">
+      <label class="pill-out" for="ar-g"><span class="box" aria-hidden="true"></span><span class="pill-t">Grabado</span><span class="pill-m">+$10.000</span></label>
+      <div class="grab-texto"><label for="ar-x">Texto del grabado</label><input type="text" id="ar-x" maxlength="40" placeholder="¿Qué querés que diga?" autocomplete="off"></div>
+    </div>
+    <div class="tot"><span class="tot-l">Total</span><output class="tot-p" id="ar-tot" aria-live="polite"></output></div>
+    <p class="ahorro"><span>Por separado <s id="ar-sep"></s></span><span id="ar-ah"></span></p>
+    <p class="aviso" id="ar-enc" hidden>Este mate va por encargo: se pide con una seña del 50%.</p>
+    <div class="pie"><button type="button" class="btn btn--block" id="ar-cta">Agregar a mi pedido</button></div>
+  </div>
+</dialog>
+
+<dialog id="ped" aria-labelledby="ped-t">
+  <div class="sheet-in ped">
+    <div class="grip" aria-hidden="true"></div>
+    <button type="button" class="cerrar glass" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="ped-t">Tu pedido.</h2>
+    <p class="vacio" id="ped-vacio" hidden>Todavía no agregaste nada.</p>
+    <div id="ped-lleno">
+      <ul class="lineas" id="ped-lineas"></ul>
+      <fieldset class="opc">
+        <legend class="sr">Cómo lo recibís</legend>
+        <input class="sr" type="radio" name="pe" id="pe0" value="0" checked>
+        <label class="pill pill--s" for="pe0"><span class="pill-t">Envío</span></label>
+        <input class="sr" type="radio" name="pe" id="pe1" value="1">
+        <label class="pill pill--s" for="pe1"><span class="pill-t">Retiro en persona</span></label>
+      </fieldset>
+      <fieldset class="opc" id="ped-pagof" hidden>
+        <legend class="sr">Cómo pagás</legend>
+        <input class="sr" type="radio" name="pm" id="pm0" value="0" checked>
+        <label class="pill pill--s" for="pm0"><span class="pill-t">Transferencia</span></label>
+        <input class="sr" type="radio" name="pm" id="pm1" value="1">
+        <label class="pill pill--s" for="pm1"><span class="pill-t">Efectivo al retirar</span></label>
+      </fieldset>
+      <div class="tot"><span class="tot-l">Total</span><output class="tot-p" id="ped-tot" aria-live="polite"></output></div>
+      <div class="pagobox" id="pago" aria-live="polite"></div>
+      <a class="btn btn--block" id="ped-cta" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <p class="ayuda" id="ped-ayuda"></p>
+      <button type="button" class="vaciar" id="ped-vaciar">Vaciar pedido</button>
+    </div>
   </div>
 </dialog>
 
@@ -759,7 +872,7 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
 (function(){
   var root=document.documentElement; root.classList.add('js');
   var WA='5491173132525', M={"criollo": {"nombre": "Criollo", "solo": 22999, "combo": 32999, "stock": false, "v": [{"label": "", "nombre": "Criollo", "solo": 22999, "combo": 32999, "stock": false, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-criollo-1-640.webp", "srcset": "img/mate-criollo-1-640.webp 640w, img/mate-criollo-1-1000.webp 1000w", "thumb": "img/mate-criollo-1-160.webp", "alt": "Mate criollo de madera con funda de cuero y costura cruzada, con bombilla de acero"}]}, "camionero-algarrobo": {"nombre": "Camionero algarrobo", "solo": 22999, "combo": 31999, "stock": true, "v": [{"label": "", "nombre": "Camionero algarrobo", "solo": 22999, "combo": 31999, "stock": true, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-camionero-algarrobo-nuevo-sin-texto-640.jpg", "srcset": "img/mate-camionero-algarrobo-nuevo-sin-texto-640.jpg 640w", "thumb": "img/mate-camionero-algarrobo-nuevo-sin-texto-160.jpg", "alt": "Mate camionero de algarrobo con virola de acero"}]}, "camionero-negro": {"nombre": "Camionero negro", "solo": 25999, "combo": 34999, "stock": false, "v": [{"label": "", "nombre": "Camionero negro", "solo": 25999, "combo": 34999, "stock": false, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-camionero-negro-1-640.webp", "srcset": "img/mate-camionero-negro-1-640.webp 640w, img/mate-camionero-negro-1-1000.webp 1000w", "thumb": "img/mate-camionero-negro-1-160.webp", "alt": "Mate camionero negro de cuero con patas y boca de acero"}]}, "torpedo-negro": {"nombre": "Torpedo negro", "solo": 30999, "combo": 40999, "stock": true, "v": [{"label": "", "nombre": "Torpedo negro", "solo": 30999, "combo": 40999, "stock": true, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-torpedo-negro-1-640.webp", "srcset": "img/mate-torpedo-negro-1-640.webp 640w, img/mate-torpedo-negro-1-1000.webp 1000w", "thumb": "img/mate-torpedo-negro-1-160.webp", "alt": "Mate torpedo negro de cuero con tres patas y boca de acero"}]}, "imperial": {"nombre": "Imperial acero", "solo": 28999, "combo": 38999, "stock": false, "v": [{"label": "", "nombre": "Imperial acero", "solo": 28999, "combo": 38999, "stock": false, "vendido": false, "nota": "Fleje y virola de acero."}], "imgs": [{"src": "img/mate-imperial-acero-1-sin-texto-640.jpg", "srcset": "img/mate-imperial-acero-1-sin-texto-640.jpg 640w, img/mate-imperial-acero-1-sin-texto-1000.jpg 1000w", "thumb": "img/mate-imperial-acero-1-sin-texto-160.jpg", "alt": "Mate imperial negro con fleje y virola de acero"}]}, "imperial-clasico": {"nombre": "Imperial clásico", "solo": 24999, "combo": 35999, "stock": false, "v": [{"label": "", "nombre": "Imperial clásico", "solo": 24999, "combo": 35999, "stock": false, "vendido": false, "nota": "Fleje de alpaca."}], "imgs": [{"src": "img/mate-imperial-clasico-1-sin-texto-640.jpg", "srcset": "img/mate-imperial-clasico-1-sin-texto-640.jpg 640w", "thumb": "img/mate-imperial-clasico-1-sin-texto-160.jpg", "alt": "Mate imperial de madera con fleje de alpaca y piedras"}]}, "imperial-calabaza": {"nombre": "Imperial calabaza", "solo": 33999, "combo": 44999, "stock": true, "v": [{"label": "", "nombre": "Imperial calabaza", "solo": 33999, "combo": 44999, "stock": true, "vendido": false, "nota": "Calabaza con fleje de alpaca y virola de acero."}], "imgs": [{"src": "img/mate-imperial-calabaza-1-sin-texto-640.jpg", "srcset": "img/mate-imperial-calabaza-1-sin-texto-640.jpg 640w", "thumb": "img/mate-imperial-calabaza-1-sin-texto-160.jpg", "alt": "Mate imperial de calabaza negra con fleje de alpaca y virola de acero"}]}, "imperial-animal": {"nombre": "Imperial animal print", "solo": 43999, "combo": 54999, "stock": true, "v": [{"label": "", "nombre": "Imperial animal print", "solo": 43999, "combo": 54999, "stock": true, "vendido": false, "nota": "Animal print con fleje de alpaca."}], "imgs": [{"src": "img/mate-imperial-animal-1-sin-texto-640.jpg", "srcset": "img/mate-imperial-animal-1-sin-texto-640.jpg 640w", "thumb": "img/mate-imperial-animal-1-sin-texto-160.jpg", "alt": "Mate imperial animal print con fleje grabado y piedra turquesa"}]}, "ranchero": {"nombre": "Ranchero", "solo": 33999, "combo": 44999, "stock": false, "v": [{"label": "", "nombre": "Ranchero", "solo": 33999, "combo": 44999, "stock": false, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-ranchero-1-sin-texto-640.jpg", "srcset": "img/mate-ranchero-1-sin-texto-640.jpg 640w", "thumb": "img/mate-ranchero-1-sin-texto-160.jpg", "alt": "Mate ranchero de madera con base pintada de blanco"}]}, "camionero-laqueado": {"nombre": "Camionero laqueado", "solo": 24999, "combo": 35999, "stock": true, "v": [{"label": "", "nombre": "Camionero laqueado", "solo": 24999, "combo": 35999, "stock": true, "vendido": false, "nota": "Algarrobo laqueado."}], "imgs": [{"src": "img/mate-laqueado-1-sin-texto-640.jpg", "srcset": "img/mate-laqueado-1-sin-texto-640.jpg 640w", "thumb": "img/mate-laqueado-1-sin-texto-160.jpg", "alt": "Mate camionero laqueado de algarrobo con virola de acero"}, {"src": "img/mate-laqueado-2-sin-texto-640.jpg", "srcset": "img/mate-laqueado-2-sin-texto-640.jpg 640w", "thumb": "img/mate-laqueado-2-sin-texto-160.jpg", "alt": "Mate camionero laqueado de algarrobo, otra foto"}]}}, GRAB=10000, CURADO=5000, ALIAS='reme.mate', SENIA=0.5;
-  var dlg=document.getElementById('sheet'), cur=null, vi=0;
+  var dlg=document.getElementById('sheet'), cur=null, curId='', vi=0;
   function fmt(n){return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
   function money(n){return n===null?'A confirmar':fmt(n);}
   function $(s){return dlg.querySelector(s);}
@@ -771,7 +884,6 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
     $('#schip').innerHTML=v.vendido?'<i class="dot dot--ven"></i>Vendido':'<i class="dot '+(v.stock?'dot--si':'dot--no')+'"></i>'+(v.stock?'En stock':'Por encargo');
     $('#sp0').textContent=money(v.solo); $('#sp1').textContent=money(v.combo);
     var of=dlg.querySelector('.oferta'); if(of)of.hidden=!(v.combo!==null&&v.solo!==null&&v.combo<v.solo+10999);
-    $('#scta').textContent=v.stock?'Reservar por WhatsApp':(v.vendido?'Encargar uno igual por WhatsApp':'Encargar por WhatsApp');
     var nota=$('#snota');
     if(v.nota){nota.textContent=v.nota;nota.hidden=false;}else{nota.hidden=true;}
   }
@@ -779,38 +891,15 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
   function calc(){
     var v=cur.v[vi];
     var bomb=$('input[name=sb]:checked').value==='1';
-    var cu=$('#scur').checked;
-    var g=$('#sg').checked, txt=$('#sgt').value.trim();
-    var base=bomb?v.combo:v.solo, conf=base!==null;
-    var ret=$('input[name=se]:checked').value==='1';
-    var puedeEf=v.stock&&ret; $('#spayf').hidden=!puedeEf;
-    var ef=puedeEf&&$('input[name=sm]:checked').value==='1';
-    var monto=conf?base+(g?GRAB:0)+(cu?CURADO:0):null, total=conf?fmt(monto):'a confirmar';
-    $('#stot').textContent=conf?total:'A confirmar';
-    var modo=v.stock?(ret?(ef?'reservar':'comprar'):'envio'):'encargar';
-    $('#scta').textContent=modo==='comprar'?'Comprar por WhatsApp':((modo==='reservar'||modo==='envio')?'Reservar por WhatsApp':(v.vendido?'Encargar uno igual por WhatsApp':'Encargar por WhatsApp'));
-    var pagar=modo==='comprar'?monto:(modo==='encargar'&&conf?Math.ceil(monto*SENIA):null);
-    var al=ALIAS?(' al alias <b>'+ALIAS+'</b> <button type="button" class="cop" data-al>Copiar alias</button>'):'. El alias te lo pasamos por WhatsApp';
-    var box='';
-    if(modo==='comprar')box=conf?('Transferí <b>'+fmt(pagar)+'</b>'+al+'.<br>Después mandanos el comprobante por WhatsApp.'):'Te confirmamos el precio por WhatsApp.';
-    else if(modo==='envio')box='Primero te cotizamos el envío con tu código postal y te pasamos el total para transferir.'+(conf?'<br>Mate: <b>'+fmt(monto)+'</b> + envío.':'');
-    else if(modo==='reservar')box='Pagás en efectivo al retirar. Te lo apartamos.';
-    else box=conf?('Seña del 50%: <b>'+fmt(pagar)+'</b> por transferencia'+al+'.<br>Saldo: '+fmt(monto-pagar)+(ret?'':' + envío')+'.'):'Los encargos llevan seña del 50%. Te confirmamos el precio y el monto por WhatsApp.';
-    $('#pago').innerHTML=box;
-    var L=['Hola Remé Mate! '+(modo==='comprar'?'Quiero comprar este mate que tienen en stock:':((modo==='reservar'||modo==='envio')?'Quiero reservar este mate que tienen en stock:':'Quiero encargar un mate:')),
-           '• Modelo: '+v.nombre,
-           '• '+(bomb?'Mate + bombilla pico de loro de acero inox':'Solo el mate')];
-    L.push('• Entrega: '+(ret?'retiro en persona':'envío'));
-    if(cu)L.push('• Curado: lo quiero ya curado'+(conf?' (+'+fmt(CURADO)+')':''));
-    if(g)L.push('• Grabado: '+(txt?'"'+txt+'"':'(te paso el texto por acá)')+(conf?' (+'+fmt(GRAB)+')':''));
-    L.push('• Total: '+total);
-    L.push(modo==='comprar'?'• Pago: transferencia'+(conf?' de '+fmt(pagar):'')+' (te mando el comprobante)':(modo==='envio'?'• Pago: transferencia (pasame el total con el envío)':modo==='reservar'?'• Pago: efectivo al retirar':'• Pago: seña del 50%'+(conf?' ('+fmt(pagar)+')':'')+' por transferencia'));
-    L.push('','Mi nombre:');
-    if(!ret)L.push('Mi localidad y código postal:');
-    $('#ayuda').textContent=ret?'Se abre WhatsApp con tu pedido escrito. Retiro en persona: coordinamos lugar y horario por WhatsApp.':'Se abre WhatsApp con tu pedido escrito. Envío a todo el país, cotizado con tu código postal.';
-    $('#scta').href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
+    var monto=(bomb?v.combo:v.solo)+($('#sg').checked?GRAB:0)+($('#scur').checked?CURADO:0);
+    $('#stot').textContent=fmt(monto);
+    $('#ayuda').textContent=v.stock?'Envío o retiro lo elegís en tu pedido.':'Por encargo: se pide con una seña del 50%.';
   }
-  dlg.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-al]');if(!b)return;try{navigator.clipboard.writeText(ALIAS);b.textContent='Copiado';}catch(x){b.textContent=ALIAS;}});
+  $('#scta').addEventListener('click',function(){
+    var g=$('#sg').checked;
+    agregar({t:'mate',id:curId,b:$('input[name=sb]:checked').value==='1'?1:0,c:$('#scur').checked?1:0,g:g?1:0,x:g?$('#sgt').value.trim():'',n:1});
+    dlg.close();
+  });
 
   function foto(k){
     var f=cur.imgs[k], img=$('.sh-foto img');
@@ -819,12 +908,12 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
   }
 
   function abrir(id){
-    cur=M[id]; vi=0;
+    cur=M[id]; curId=id; vi=0;
     var sv=$('#svar');
     if(cur.v.length>1){$('#sv0t').textContent=cur.v[0].label;$('#sv1t').textContent=cur.v[1].label;$('#sv0').checked=true;sv.hidden=false;}
     else{sv.hidden=true;}
     pintarVar();
-    $('#sb0').checked=true; $('#se0').checked=true; $('#sm0').checked=true; $('#scur').checked=false; $('#sg').checked=false; $('#sgt').value='';
+    $('#sb0').checked=true; $('#scur').checked=false; $('#sg').checked=false; $('#sgt').value='';
     var th=$('.thumbs'); th.innerHTML='';
     if(cur.imgs.length>1){
       cur.imgs.forEach(function(f,i){
@@ -873,6 +962,7 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
     });
     tiles.forEach(function(t){t.hidden=(!!cat&&t.dataset.cat!==cat)||filtro==='encargo';grid.appendChild(t);});
     [].slice.call(grid.querySelectorAll('.combo')).reverse().forEach(function(c){grid.insertBefore(c,grid.firstChild);});
+    var ac2=document.getElementById('arma-card'); ac2.hidden=(!!cat&&cat!=='combo')||filtro==='encargo'; grid.insertBefore(ac2,grid.firstChild);
     var ap=document.querySelector('.app'); if(ap)ap.scrollTop=0;
   }
   ord.addEventListener('change',aplicar);
@@ -893,39 +983,175 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
     });
   });
 
-  // accesorios: elegir cantidad antes de ir a WhatsApp
+  // accesorios y combos
+  var P={pico:{nombre:'Bombilla pico de loro',detalle:'Acero inoxidable',precio:10999,img:'img/bombilla-pico-loro-640.jpg'},
+    bombillon:{nombre:'Bombillón',detalle:'Alpaca y bronce',precio:24999,img:'img/bombillon-640.jpg'},
+    termo:{nombre:'Termo media manija',detalle:'Acero, 1 litro',precio:19999,img:'img/termo-640.jpg'},
+    matera:{nombre:'Matera',detalle:'Eco cuero',precio:24999,img:'img/matera-640.jpg'}};
+  function pzMate(id){return {nombre:'Mate '+M[id].nombre.toLowerCase(),precio:M[id].solo,img:M[id].imgs[0].thumb,mate:true};}
+  function pz(id){return {nombre:P[id].nombre,precio:P[id].precio,img:P[id].img};}
+  var C={completo:{nombre:'Combo Completo',precio:72999,img:'img/combo-completo-c-1000.jpg',piezas:[pzMate('camionero-algarrobo'),pz('pico'),pz('termo'),pz('matera')]},
+    cebador:{nombre:'Combo Cebador',precio:49999,img:'img/combo-cebador-c-1000.jpg',piezas:[pzMate('camionero-algarrobo'),pz('pico'),pz('termo')]},
+    premium:{nombre:'Combo Premium',precio:104999,img:'img/combo-premium-animal-c-1000.jpg',piezas:[pzMate('imperial-animal'),pz('bombillon'),pz('termo'),pz('matera')]},
+    llevar:{nombre:'Combo Para Llevar',precio:40999,img:'img/combo-para-llevar-c-1000.jpg',piezas:[pz('termo'),pz('matera')]}};
+  function tieneMate(c){return c.piezas.some(function(p){return p.mate;});}
+  function abrirD(d){d.showModal();requestAnimationFrame(function(){d.classList.add('abierto');});}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+
   var acc=document.getElementById('acc'), ac=null;
   function pintarAcc(){
-    var total=ac.precio*ac.n, ret=acc.querySelector('input[name=ae]:checked').value==='1';
     acc.querySelector('#acc-n').textContent=ac.n;
     acc.querySelector('#acc-menos').disabled=ac.n<=1;
     acc.querySelector('#acc-mas').disabled=ac.n>=20;
-    acc.querySelector('#acc-tot').textContent=fmt(total);
-    var L=['Hola Remé Mate! Quiero hacer un pedido:','• Producto: '+ac.nombre,'• Cantidad: '+ac.n+' (c/u '+fmt(ac.precio)+')','• Entrega: '+(ret?'retiro en persona':'envío'),'• Total: '+fmt(total)+(ret?'':' + envío'),'','Mi nombre:'];
-    if(!ret)L.push('Mi localidad y código postal:');
-    acc.querySelector('#acc-cta').href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
+    acc.querySelector('#acc-tot').textContent=fmt(P[ac.id].precio*ac.n);
   }
-  document.querySelectorAll('.mate--link.prod:not(.combo)').forEach(function(card){
+  document.querySelectorAll('.mate[data-prod]').forEach(function(card){
     card.setAttribute('aria-label',card.getAttribute('aria-label').replace('Pedir por WhatsApp','Elegir cantidad'));
     card.addEventListener('click',function(e){
       e.preventDefault();
-      var precio=+card.querySelector('.mate-bar p').firstChild.textContent.replace(/\D/g,'');
-      ac={nombre:card.getAttribute('aria-label').split(', $')[0],precio:precio,n:1};
+      ac={id:card.dataset.prod,n:1};
       var f=card.querySelector('img'), img=acc.querySelector('.sh-foto img');
       img.srcset=f.getAttribute('srcset')||''; img.src=f.getAttribute('src'); img.alt=f.alt;
-      acc.querySelector('#acc-title').textContent=card.querySelector('h3').textContent;
-      acc.querySelector('#acc-uni').textContent=fmt(precio)+' cada uno';
-      acc.querySelector('#ae0').checked=true;
-      pintarAcc(); acc.showModal();
-      requestAnimationFrame(function(){acc.classList.add('abierto');});
+      acc.querySelector('#acc-title').textContent=P[ac.id].nombre;
+      acc.querySelector('#acc-uni').textContent=fmt(P[ac.id].precio)+' cada uno';
+      pintarAcc(); abrirD(acc);
     });
   });
   acc.querySelector('#acc-menos').addEventListener('click',function(){if(ac.n>1){ac.n--;pintarAcc();}});
   acc.querySelector('#acc-mas').addEventListener('click',function(){if(ac.n<20){ac.n++;pintarAcc();}});
-  acc.addEventListener('change',pintarAcc);
+  acc.querySelector('#acc-cta').addEventListener('click',function(){agregar({t:'prod',id:ac.id,n:ac.n});acc.close();});
+
+  var cbd=document.getElementById('combo'), cbId='';
+  function el(id){return document.getElementById(id);}
+  function pintarCombo(){el('cb-tot').textContent=fmt(C[cbId].precio+(el('cb-cur').checked?CURADO:0));}
+  document.querySelectorAll('.mate[data-combo]').forEach(function(card){
+    card.addEventListener('click',function(e){
+      e.preventDefault();
+      cbId=card.dataset.combo;
+      var c=C[cbId], sep=c.piezas.reduce(function(a,p){return a+p.precio;},0);
+      el('cb-t').textContent=c.nombre;
+      el('cb-sub').textContent=c.piezas.length+' piezas';
+      el('cb-foto').src=c.img; el('cb-foto').alt=card.querySelector('img').alt;
+      el('cb-piezas').innerHTML=c.piezas.map(function(p){return '<li><img src="'+p.img+'" alt="" width="46" height="52"><span>'+p.nombre+'</span><em>'+fmt(p.precio)+'</em></li>';}).join('');
+      el('cb-sep').textContent=fmt(sep);
+      el('cb-ah').textContent='Ahorrás '+fmt(sep-c.precio);
+      el('cb-curf').hidden=!tieneMate(c);
+      el('cb-cur').checked=false;
+      pintarCombo(); abrirD(cbd);
+      cbd.querySelector('.sheet-in').scrollTop=0;
+    });
+  });
+  el('cb-cur').addEventListener('change',pintarCombo);
+  el('cb-cta').addEventListener('click',function(){agregar({t:'combo',id:cbId,c:el('cb-cur').checked?1:0,n:1});cbd.close();});
+
+  // tu pedido: se guarda en el celu del cliente; los precios se calculan siempre con la lista actual
+  var KEY='reme-pedido', ped=document.getElementById('ped'), dock=document.querySelector('.dock'), items=[];
+  function valido(i){return !!i&&i.n>=1&&i.n<=20&&Object.prototype.hasOwnProperty.call((i.t==='mate'||i.t==='arma')?M:i.t==='prod'?P:i.t==='combo'?C:{},i.id);}
+  try{items=(JSON.parse(localStorage.getItem(KEY))||[]).filter(valido);}catch(x){items=[];}
+  // combo a gusto: descuento fijo (mate + $27.000 con termo, + $50.000 con matera, bombillón + $11.000)
+  function armado(i){
+    var m=M[i.id], pzs=[pzMate(i.id),pz(i.bz?'bombillon':'pico'),pz('termo')]; if(i.mt)pzs.push(pz('matera'));
+    var extra=(i.c?CURADO:0)+(i.g?GRAB:0);
+    return {m:m,piezas:pzs,sep:pzs.reduce(function(a,p){return a+p.precio;},0)+extra,precio:m.solo+(i.mt?50000:27000)+(i.bz?11000:0)+extra};
+  }
+  function datos(i){
+    if(i.t==='arma'){var a=armado(i), ea=[a.piezas.map(function(p){return p.nombre;}).join(', ')];
+      if(!a.m.stock)ea.push('Mate por encargo');
+      if(i.c)ea.push('Mate ya curado (+'+fmt(CURADO)+')');
+      if(i.g)ea.push('Grabado'+(i.x?': "'+i.x+'"':', texto a coordinar')+' (+'+fmt(GRAB)+')');
+      return {nombre:'Combo con '+a.m.nombre,extras:ea,precio:a.precio,img:a.m.imgs[0].thumb,stock:a.m.stock};}
+    if(i.t==='prod'){var p=P[i.id];return {nombre:p.nombre,extras:[p.detalle],precio:p.precio,img:p.img,stock:true};}
+    if(i.t==='combo'){var c=C[i.id], e=[c.piezas.map(function(p){return p.nombre;}).join(', ')];
+      if(i.c)e.push('Mate ya curado (+'+fmt(CURADO)+')');
+      return {nombre:c.nombre,extras:e,precio:c.precio+(i.c?CURADO:0),img:c.img,stock:true};}
+    var m=M[i.id], ex=[(i.b?'Con bombilla pico de loro':'Solo el mate')+(m.stock?'':', por encargo')];
+    if(i.c)ex.push('Ya curado (+'+fmt(CURADO)+')');
+    if(i.g)ex.push('Grabado'+(i.x?': "'+i.x+'"':', texto a coordinar')+' (+'+fmt(GRAB)+')');
+    return {nombre:m.nombre,extras:ex,precio:(i.b?m.combo:m.solo)+(i.c?CURADO:0)+(i.g?GRAB:0),img:m.imgs[0].thumb,stock:m.stock};
+  }
+  function clave(i){return [i.t,i.id,i.b||0,i.bz||0,i.mt||0,i.c||0,i.g||0,i.x||''].join('|');}
+  function agregar(nuevo){
+    var y=items.filter(function(i){return clave(i)===clave(nuevo);})[0];
+    if(y)y.n=Math.min(20,y.n+nuevo.n); else items.push(nuevo);
+    pintarPed();
+    dock.classList.remove('sumo'); void dock.offsetWidth; dock.classList.add('sumo');
+  }
+  function pintarPed(){
+    try{localStorage.setItem(KEY,JSON.stringify(items));}catch(x){}
+    var total=0, sena=0, cant=0, encargo=false, msg=[];
+    el('ped-lineas').innerHTML=items.map(function(i,k){
+      var d=datos(i), sub=d.precio*i.n;
+      total+=sub; cant+=i.n;
+      if(!d.stock){encargo=true;sena+=Math.ceil(sub*SENIA);}
+      msg.push('• '+i.n+' x '+d.nombre+': '+fmt(sub));
+      d.extras.forEach(function(t){msg.push('   '+t);});
+      return '<li class="linea"><img src="'+d.img+'" alt="" width="60" height="72"><div class="linea-t"><b>'+d.nombre+'</b>'+d.extras.map(function(t){return '<small>'+esc(t)+'</small>';}).join('')+
+        '<div class="linea-f"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Quitar una unidad"'+(i.n<=1?' disabled':'')+'>−</button><output>'+i.n+'</output><button type="button" data-k="'+k+'" data-d="1" aria-label="Sumar una unidad"'+(i.n>=20?' disabled':'')+'>+</button><button type="button" class="quitar" data-k="'+k+'" data-d="0">Quitar</button><span class="linea-p">'+fmt(sub)+'</span></div></div></li>';
+    }).join('');
+    var hay=items.length>0;
+    el('ped-vacio').hidden=hay; el('ped-lleno').hidden=!hay;
+    el('d-ped').hidden=!hay; el('d-wa').hidden=hay;
+    el('d-n').textContent=cant; el('d-tot').textContent=fmt(total);
+    if(!hay)return;
+    var ret=ped.querySelector('input[name=pe]:checked').value==='1';
+    var puedeEf=ret&&!encargo; el('ped-pagof').hidden=!puedeEf;
+    var ef=puedeEf&&ped.querySelector('input[name=pm]:checked').value==='1';
+    var al=' al alias <b>'+ALIAS+'</b> <button type="button" class="cop" data-al>Copiar alias</button>';
+    var envio=ret?'':' + envío', box, pago;
+    if(encargo){
+      box='Seña del 50% de lo que va por encargo: <b>'+fmt(sena)+'</b> por transferencia'+al+'.<br>Saldo: '+fmt(total-sena)+envio+'.';
+      pago='seña de '+fmt(sena)+' por transferencia';
+    }else if(!ret){
+      box='Primero te cotizamos el envío con tu código postal y te pasamos el total para transferir.';
+      pago='transferencia (pasame el total con el envío)';
+    }else if(ef){
+      box='Pagás en efectivo al retirar. Te lo apartamos.';
+      pago='efectivo al retirar';
+    }else{
+      box='Transferí <b>'+fmt(total)+'</b>'+al+'.<br>Después mandanos el comprobante por WhatsApp.';
+      pago='transferencia de '+fmt(total)+' (te mando el comprobante)';
+    }
+    el('ped-tot').textContent=fmt(total);
+    el('pago').innerHTML=box;
+    el('ped-ayuda').textContent=ret?'Se abre WhatsApp con tu pedido escrito. Coordinamos lugar y horario del retiro.':'Se abre WhatsApp con tu pedido escrito. El envío se cotiza con tu código postal.';
+    var L=['Hola Remé Mate! Quiero hacer este pedido:',''].concat(msg,['','Entrega: '+(ret?'retiro en persona':'envío'),'Total: '+fmt(total)+envio,'Pago: '+pago,'','Mi nombre:']);
+    if(!ret)L.push('Mi localidad y código postal:');
+    el('ped-cta').href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join(String.fromCharCode(10)));
+  }
+  ped.addEventListener('change',pintarPed);
+  ped.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button'); if(!b)return;
+    if(b.hasAttribute('data-al')){try{navigator.clipboard.writeText(ALIAS);b.textContent='Copiado';}catch(x){b.textContent=ALIAS;}return;}
+    if(b.id==='ped-vaciar'){items=[];pintarPed();return;}
+    if(!b.hasAttribute('data-k'))return;
+    var k=+b.dataset.k, d=+b.dataset.d;
+    if(d===0)items.splice(k,1); else items[k].n=Math.max(1,Math.min(20,items[k].n+d));
+    pintarPed();
+    var otra=ped.querySelector('[data-k="'+k+'"][data-d="'+d+'"]:not(:disabled)'); if(d!==0&&otra)otra.focus();
+  });
+  var arm=el('arma');
+  var orden=Object.keys(M).sort(function(a,b){return (M[b].stock-M[a].stock)||(M[a].solo-M[b].solo);});
+  el('ar-mates').insertAdjacentHTML('beforeend',orden.map(function(id,k){var m=M[id];
+    return '<div><input class="sr" type="radio" name="mm" id="mm-'+id+'" value="'+id+'"'+(k?'':' checked')+'><label for="mm-'+id+'"><img src="'+m.imgs[0].thumb+'" alt="" width="90" height="74" loading="lazy"><span>'+m.nombre+'</span><small>'+(m.stock?fmt(m.solo):'Por encargo')+'</small></label></div>';}).join(''));
+  function eleccion(){
+    var g=el('ar-g').checked;
+    return {t:'arma',id:arm.querySelector('input[name=mm]:checked').value,bz:+arm.querySelector('input[name=ab]:checked').value,mt:+arm.querySelector('input[name=am]:checked').value,c:el('ar-cur').checked?1:0,g:g?1:0,x:g?el('ar-x').value.trim():'',n:1};
+  }
+  function pintarArma(){
+    var a=armado(eleccion());
+    el('ar-tot').textContent=fmt(a.precio); el('ar-sep').textContent=fmt(a.sep);
+    el('ar-ah').textContent='Ahorrás '+fmt(a.sep-a.precio); el('ar-enc').hidden=a.m.stock;
+    el('ar-cta').textContent='Agregar a mi pedido: '+fmt(a.precio);
+  }
+  arm.addEventListener('change',pintarArma);
+  el('arma-card').addEventListener('click',function(){pintarArma();abrirD(arm);arm.querySelector('.sheet-in').scrollTop=0;});
+  el('ar-cta').addEventListener('click',function(){agregar(eleccion());arm.close();});
+
+  el('d-ped').addEventListener('click',function(){pintarPed();abrirD(ped);});
+  pintarPed();
 
   var info=document.getElementById('info');
-  [dlg,info,acc].forEach(function(d){
+  [dlg,info,acc,cbd,ped,document.getElementById('arma')].forEach(function(d){
     d.addEventListener('close',function(){d.classList.remove('abierto');});
     d.addEventListener('click',function(e){if(e.target===d)d.close();});
     d.querySelector('.cerrar').addEventListener('click',function(){d.close();});
