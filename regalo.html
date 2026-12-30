@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regalá un mate | Remé Mate</title>
+<meta name="description" content="Elegí un mate, escribí para quién es y mandale una tarjeta por WhatsApp. Envíos a todo el país.">
+<link rel="canonical" href="https://rememate.com.ar/regalo"><meta property="og:type" content="website"><meta property="og:site_name" content="Remé Mate"><meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Tenés un regalo"><meta property="og:description" content="Tocá para abrirlo."><meta property="og:url" content="https://rememate.com.ar/regalo"><meta property="og:image" content="https://rememate.com.ar/img/mate-imperial-animal-1-sin-texto-1000.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="img/logo-reme-mate.webp"><meta name="theme-color" content="#FAF0BB">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#FAF0BB;color:#1C4838;font:600 16px/1.4 Figtree,system-ui,sans-serif}h1,h2,p{margin:0}h1,h2,b,button,.b{font-family:Figtree,"Trebuchet MS",sans-serif;font-weight:600}
+h1,h2{line-height:1.06;text-wrap:balance}h1{font-size:23px}
+main{max-width:430px;min-height:100vh;min-height:100svh;margin:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:11px}
+.t{display:flex;align-items:center;gap:12px}.t img{width:44px}.t a{margin-left:auto;color:inherit;font-weight:800;font-size:14px;padding:12px 0}
+.g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.g button{padding:0;border:0;aspect-ratio:1/1.12;border-radius:14px;overflow:hidden;background:#1C4838;cursor:pointer;outline:3px solid transparent;outline-offset:2px}.g button[aria-pressed=true]{outline-color:#1C4838}.g img{width:100%;height:100%;object-fit:cover;display:block}
+.n{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.n b{font-size:20px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{display:grid;gap:3px;font-size:14px;font-weight:800}input[type=text]{height:46px;border:1.5px solid #1C483877;border-radius:14px;background:#fffdf0;color:inherit;font:600 16px Figtree,sans-serif;padding:0 14px;width:100%}
+.ch{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.ch input{width:22px;height:22px;margin:0;accent-color:#1C4838}
+.m{display:grid;gap:6px}.m button{min-height:44px;border:0;border-radius:14px;background:#C0E0C4;color:#1C4838;font-weight:500;font-size:15.5px;text-align:left;padding:0 14px;cursor:pointer}.m button[aria-pressed=true]{background:#1C4838;color:#FAF0BB}
+.b{display:grid;place-items:center;width:100%;min-height:54px;border:0;border-radius:99px;background:#1C4838;color:#FAF0BB;font-size:18px;text-decoration:none;cursor:pointer;padding:0 16px;text-align:center}.b.c{background:#C0E0C4;color:#1C4838}.fin{margin-top:auto;display:grid;gap:8px}.e{color:#8E3A22;font-weight:800}
+:focus-visible{outline:3px solid #d3202b!important;outline-offset:2px}
+#tj{position:fixed;inset:0;background:#C0E0C4;display:flex;flex-direction:column;overflow:hidden}#tj>img{flex:1;min-height:0;width:100%;object-fit:cover}#tj .x{padding:18px 22px calc(20px + env(safe-area-inset-bottom));display:grid;gap:7px;max-width:560px;width:100%;margin:auto;flex:none}#tj h2{font-size:30px;overflow-wrap:anywhere}#tj p{font-size:18px;overflow-wrap:anywhere}
+#ta{position:absolute;inset:0;width:100%;border:0;background:#1C4838;color:#FAF0BB;display:grid;place-content:center;justify-items:center;gap:18px;padding:28px;cursor:pointer;transition:transform .8s cubic-bezier(.7,0,.2,1)}#ta.a{transform:translateY(-101%);visibility:hidden;transition:transform .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s}#ta img{width:160px;animation:l 2.2s ease-in-out infinite}#ta b{font-size:32px;line-height:1.08;overflow-wrap:anywhere}#ta span{font:600 17px Figtree,sans-serif}
+@keyframes l{50%{transform:translateY(-7px) rotate(-2deg)}}@media(prefers-reduced-motion:reduce){#ta,#ta.a{transition:none}#ta img{animation:none}}
+</style></head><body>
+<main id="ar"><div class="t"><img src="img/logo-reme-mate.webp" alt="Remé Mate"><h1 id="ti">Regalá un mate</h1><a href="./">Volver</a></div>
+<div id="p1" style="display:contents"><div class="g" id="g" role="group" aria-label="Mates"></div><div class="n"><b id="no"></b><span id="pr"></span></div>
+<label class="ch"><input type="checkbox" id="bo">Con bombilla pico de loro</label>
+<div class="f"><label>Para<input type="text" id="pa" maxlength="24" autocomplete="off" autocapitalize="words"></label><label>De parte de<input type="text" id="de" maxlength="24" autocomplete="off" autocapitalize="words"></label></div>
+<div class="m" id="m" role="group" aria-label="Mensaje"></div><div class="fin"><p class="e" id="er" role="alert" hidden></p><button class="b" id="ok">Armar el regalo</button></div></div>
+<div id="p2" style="display:contents" hidden><h2 style="font-size:28px;margin-top:10px">Ya casi. Son dos mensajes.</h2><p>1. Mandanos el pedido por WhatsApp y coordinamos el pago y la entrega.</p><a class="b" id="pe" target="_blank" rel="noopener">Mandar el pedido a Remé Mate</a><p>2. Cuando te lo confirmemos, mandale la tarjeta a quien lo recibe. No muestra el precio.</p><a class="b c" id="ta2" target="_blank" rel="noopener">Mandar la tarjeta</a><button class="b c" id="ve">Ver la tarjeta</button><button class="b c" id="vo">Cambiar algo</button></div></main>
+<div id="tj" hidden><img id="fo" alt=""><div class="x"><h2 id="h"></h2><p id="ms"></p><p id="q" style="font-size:16px"></p><button class="b" id="ce">Volver</button></div><button id="ta"><img src="img/logo-reme-mate.webp" alt="Remé Mate"><b id="tt"></b><span>Tocá para abrirlo</span></button></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},WA='5491173132525',L=[
+['torpedo-negro','Torpedo negro',30999,40999,1,'mate-torpedo-negro-1-640.webp','50% 85%'],['imperial-calabaza','Imperial calabaza',33999,44999,1,'mate-imperial-calabaza-1-sin-texto-640.jpg','50% 40%'],['imperial-animal','Imperial animal print',43999,54999,1,'mate-imperial-animal-1-sin-texto-640.jpg','50% 40%'],['camionero-laqueado','Camionero laqueado',24999,35999,1,'mate-laqueado-1-sin-texto-640.jpg','50% 45%'],['camionero-algarrobo','Camionero algarrobo',22999,31999,1,'mate-camionero-algarrobo-nuevo-sin-texto-640.jpg','50% 45%'],['criollo','Criollo',22999,32999,0,'mate-criollo-1-640.webp','50% 85%'],['camionero-negro','Camionero negro',25999,34999,0,'mate-camionero-negro-1-640.webp','50% 85%'],['imperial-clasico','Imperial clásico',24999,35999,0,'mate-imperial-clasico-1-sin-texto-640.jpg','50% 40%'],['ranchero','Ranchero',33999,44999,0,'mate-ranchero-1-sin-texto-640.jpg','50% 40%'],['imperial','Imperial acero',28999,38999,0,'mate-imperial-acero-1-sin-texto-640.jpg','50% 35%']],
+Q=['Para que me cebes el primero.','Este es solo tuyo, no se presta.','Porque un buen mate se comparte.'],k=0,q=0;
+var h=new Date(),reyes=h<new Date(2027,0,7)&&h>new Date(2026,11,1);if(reyes)Q[2]='Los Reyes saben que sos matero.';$('ti').textContent=reyes?'Regalá un mate para Reyes':'Regalá un mate';
+var N=['Para que me cebes el primero.','Este es solo tuyo, no se presta.','Los Reyes saben que sos matero.','Porque un buen mate se comparte.'];
+function f(n){return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function lim(s,n){return String(s||'').replace(/[^\p{L}\p{N} .,'&-]/gu,'').replace(/\s+/g,' ').trim().slice(0,n);}
+function img(i){return 'img/'+L[i][5];}
+function mira(){[].forEach.call($('g').children,function(b,i){b.setAttribute('aria-pressed',i===k);});[].forEach.call($('m').children,function(b,i){b.setAttribute('aria-pressed',i===q);});$('no').textContent=L[k][1];$('pr').textContent=(L[k][4]?'En stock, ':'Por encargo, ')+f(L[k][$('bo').checked?3:2]);}
+L.forEach(function(x,i){var b=document.createElement('button'),g=document.createElement('img');b.type='button';b.id='m-'+x[0];b.setAttribute('aria-label',x[1]);g.src=img(i);g.alt='';g.style.objectPosition=x[6];b.appendChild(g);b.onclick=function(){k=i;mira();};$('g').appendChild(b);});
+Q.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){q=i;mira();};$('m').appendChild(b);});$('bo').onchange=mira;mira();
+/* precios y stock: los mismos de la portada, para no cambiarlos en dos lados */
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');}
+function stock(){try{var o=JSON.parse(localStorage.getItem('rm_stock_v1')||'null');if(o)L.forEach(function(x){var v=o[norm(x[1])];if(typeof v==='boolean')x[4]=v?1:0;});}catch(e){}mira();}
+if(window.fetch&&location.protocol!=='file:')fetch('./').then(function(r){return r.text();}).then(function(t){var a=t.indexOf('M={"'),b=t.indexOf(', GRAB=',a);if(a<0||b<0)return;var M=JSON.parse(t.slice(a+2,b));L.forEach(function(x){var m=M[x[0]];if(m&&m.solo&&m.combo){x[2]=m.solo;x[3]=m.combo;x[4]=m.stock?1:0;}});stock();}).catch(stock);else stock();
+function cod(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function lee(){try{var m=/^#t=([\w-]{8,400})$/.exec(location.hash);if(!m)return null;var o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));var i=L.findIndex(function(x){return x[0]===o.m;});if(i<0||!N[o.q])return null;return{i:i,q:o.q,p:lim(o.p,24),d:lim(o.d,24)};}catch(e){return null;}}
+function carta(o,propia){$('fo').src=img(o.i);$('fo').alt='Mate '+L[o.i][1];$('fo').style.objectPosition=L[o.i][6];$('tt').textContent=o.p+', tenés un regalo de '+o.d;$('h').textContent=N[o.q];$('ms').textContent=o.d+' te regala un mate '+L[o.i][1]+'.';$('q').textContent='Remé Mate, tradición que nos une.';$('ce').textContent=propia?'Volver':'Conocer Remé Mate';$('ce').onclick=function(){if(propia){$('tj').hidden=true;}else location.href='./';};$('ta').className='';$('tj').hidden=false;$('ta').focus();}
+$('ta').onclick=function(){this.className='a';$('ce').focus({preventScroll:true});};
+var o=null;
+$('ok').onclick=function(){var p=lim($('pa').value,24),d=lim($('de').value,24),e=$('er');if(!p||!d){e.textContent=!p?'Escribí para quién es.':'Escribí de parte de quién es.';e.hidden=false;$(!p?'pa':'de').focus();return;}e.hidden=true;
+o={i:k,q:N.indexOf(Q[q]),p:p,d:d};var b=$('bo').checked,u=location.href.split('#')[0]+'#t='+cod({m:L[k][0],q:o.q,p:p,d:d});
+$('pe').href='https://wa.me/'+WA+'?text='+encodeURIComponent(['Hola Remé Mate! Es para regalar'+(reyes?' (Reyes)':'')+':','• Mate: '+L[k][1]+(b?' con bombilla pico de loro':''),'• Precio: '+f(L[k][b?3:2])+(L[k][4]?'':' (por encargo, seña del 50%)'),'• Para: '+p,'• De parte de: '+d,'• Mensaje: '+N[o.q],'','Mi localidad y código postal:'].join('\n'));
+$('ta2').href='https://wa.me/?text='+encodeURIComponent(p+', tenés un regalo: '+u);$('p1').hidden=true;$('p1').style.display='none';$('p2').hidden=false;scrollTo(0,0);};
+$('ve').onclick=function(){carta(o,true);};$('vo').onclick=function(){$('p2').hidden=true;$('p1').hidden=false;$('p1').style.display='contents';};
+var c=lee();if(c){$('ar').hidden=true;carta(c,false);}
+})();
+</script></body></html>

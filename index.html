@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remé Mate</title>
+<title>Remé Mate | Mates en stock y por encargo</title>
 <meta name="description" content="Mates y accesorios en Avellaneda. Elegí el tuyo y reservalo o encargalo por WhatsApp. Envíos a todo el país.">
 <meta name="theme-color" content="#FAF0BB">
 <meta property="og:type" content="website">
@@ -20,8 +20,9 @@
 <meta property="og:description" content="Mates y bombillas. Envíos a todo el país.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+@layer base{
 :root{
   /* Dirección: liquid glass sobre el amarillo de la marca.
      Vidrio claro con manchas de menta detrás para la capa de controles; vidrio oscuro solo sobre las fotos.
@@ -35,7 +36,7 @@
 html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--crema);color:var(--verde);font:400 var(--t-body)/1.5 var(--font-text)}
 img{max-width:100%;height:auto}
-[hidden]{display:none!important}
+
 a{color:inherit}
 :focus-visible{outline:3px solid var(--verde);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;opacity:0}
@@ -390,7 +391,7 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,.sheet-in{animation:none!important;transition:none!important}
+  *,.sheet-in{animation:none;transition:none}
   .mate::after{display:none}
 }
 
@@ -411,7 +412,7 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
 .cats::-webkit-scrollbar{display:none}
 .cats .fchip{flex:none}
 /* fotos recortadas (sin texto): el mate queda arriba, se encuadra más alto */
-.mate>img[src*="sin-texto"]{object-position:50% 30%!important}
+.mate>img[src*="sin-texto"]{object-position:50% 30%}
 /* ===== TABLET Y COMPUTADORA (el celu no cambia) ===== */
 @media (min-width:700px){
   .cats{flex-wrap:wrap;overflow:visible}
@@ -434,8 +435,8 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
   .sel{min-height:44px;font-size:15px}
   .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
   .mate,.tile{aspect-ratio:4/5;border-radius:28px}
-  .mate>img{object-position:50% 75%!important;transition:transform .4s ease}
-  .mate>img[src*="sin-texto"]{object-position:50% 35%!important}
+  .mate>img{object-position:50% 75%;transition:transform .4s ease}
+  .mate>img[src*="sin-texto"]{object-position:50% 35%}
   .mate-bar{min-height:84px;padding:14px 18px;position:relative;z-index:1}
   h3{font-size:19px}
   .mate-bar p{font-size:19px;margin-top:5px}
@@ -448,9 +449,9 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
   .tools{justify-content:flex-end;border-top:1px solid rgba(28,72,56,.14);padding-top:14px}
 }
 /* accesorios: encuadre propio; termo y matera se ven enteros */
-.mate.prod>img{object-position:50% 50%!important;object-fit:contain;background:#e9e1d3}
+.mate.prod>img{object-position:50% 50%;object-fit:contain;background:#e9e1d3}
 .mate.combo>.chip,.mate.combo>.mate-cta{display:none}
-.mate.combo>img{object-fit:cover!important;object-position:50% 50%!important}
+.mate.combo>img{object-fit:cover;object-position:50% 50%}
 @media (max-width:699px){.grid{grid-auto-rows:auto}.grid>.mate,.grid>.tile{height:222px;aspect-ratio:auto}}
 @media (hover:hover) and (min-width:700px){
   .mate{transition:translate .2s ease,box-shadow .2s ease,scale .16s ease}
@@ -531,68 +532,100 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
 .mates input:checked+label{border-color:var(--verde);background:var(--menta)}
 .mates input:focus-visible+label{outline:3px solid var(--verde);outline-offset:2px}
 .pie{position:sticky;bottom:-18px;z-index:3;margin:0 -18px -18px;padding:10px 18px 18px;background:#F3F2CF;border-top:1px solid rgba(28,72,56,.16)}
+
+}
+/* Remé Mate. Capa nueva: colores planos de la marca, una sola tipografía, la foto manda. */
+:root{--crema:#FAF0BB;--papel:#FFFBE6;--verde:#1C4838;--verde-2:#3D6152;--menta:#C0E0C4;--linea:#1C484829;--font-display:"Figtree","Segoe UI",system-ui,sans-serif;--font-text:"Figtree","Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+body{background:var(--crema);font-family:var(--font-text);-webkit-font-smoothing:antialiased}
+.glass,.glass--foto{background:var(--papel);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--linea);box-shadow:none;color:var(--verde)}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px max(16px,calc(50% - 564px));background:var(--verde)}
+.bar>img{width:48px;height:auto;display:block}.bar nav{display:flex;align-items:center;gap:2px}
+.bar nav>*{display:grid;place-items:center;min-height:44px;min-width:44px;padding:0 10px;border:0;background:none;color:#fff;font:600 15px var(--font-text);text-decoration:none;cursor:pointer}.bar .igl{padding:0;margin-right:-10px}
+.hero{flex:none;position:relative;height:min(50svh,430px);background:var(--verde);overflow:hidden;color:#fff;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b2a3acc,#0b2a3a80 34%,#0b2a3a00 62%)}
+.ht{padding:20px 16px}h1{margin:0;font:800 clamp(31px,8.6vw,54px)/1.02 var(--font-display);letter-spacing:-.025em;max-width:11ch;text-wrap:balance}.ht p{margin:9px 0 0;font:600 15.5px/1.35 var(--font-text);max-width:25ch}
+.hp{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 8px 8px 16px;border:0;border-radius:7px;background:var(--papel);color:var(--verde);text-align:left;cursor:pointer}
+.hp b{display:block;font:700 16.5px/1.2 var(--font-text)}.hp em{font:500 14.5px/1.3 var(--font-text)}.hp i{display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:5px;background:var(--verde);color:#fff;font:700 15.5px var(--font-text)}
+.wrap{max-width:1160px;padding-inline:16px}main{display:block;flex:none;padding-bottom:110px}
+.seg{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:.75fr 1fr 1fr 1.2fr;margin:14px -16px 0;padding:0 16px;background:var(--crema);border-bottom:1px solid var(--linea)}
+.seg button{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--verde-2);font:600 15px var(--font-text);cursor:pointer}.seg button[aria-pressed=true]{color:var(--verde);border-color:var(--verde);font-weight:700}
+main section{padding-top:28px}h2{margin:0;font:800 25px/1.1 var(--font-display);letter-spacing:-.02em}.bj{margin:5px 0 0;color:var(--verde-2);font:500 15.5px/1.4 var(--font-text)}
+.g{display:grid;gap:22px 12px;margin-top:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}#s-stock .g,.g3{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 10px}#s-stock .mate,.g3 .mate{grid-column:span 2}#s-stock .mate:nth-child(-n+2),.g3 .mate:nth-child(-n+2){grid-column:span 3}#s-stock .mate:nth-child(-n+2)>img,.g3 .mate:nth-child(-n+2)>img{aspect-ratio:1/1.08}.gl{gap:0}
+.g .mate{display:block;height:auto;aspect-ratio:auto;border-radius:0;background:none;box-shadow:none;overflow:visible;animation:none;color:inherit;text-decoration:none;cursor:pointer}
+.g .mate::after,.g .chip{display:none}.g .mate-cta{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.g .mate>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;border-radius:8px;background:none}
+.g .mate[data-id=torpedo-negro]>img,.g .mate[data-id=criollo]>img,.g .mate[data-id=camionero-negro]>img{object-position:50% 100%}
+.g .mate-bar{display:block;min-height:0;padding:9px 0 0;background:none;border:0;color:var(--verde)}
+.g h3{margin:0;font:600 15.5px/1.25 var(--font-text)}.g .mate-bar p{margin:2px 0 0;font:700 16px/1.25 var(--font-text);font-variant-numeric:tabular-nums}.g .mate-bar small{display:none}
+:is(#s-stock,.g3) .mate:nth-child(n+3) h3{font-size:14px}:is(#s-stock,.g3) .mate:nth-child(n+3) p{font-size:14.5px}.dt{display:none}
+.gl .mate{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}.gl .mate>img{aspect-ratio:1}
+.gl .mate-bar{padding:0}.gl h3{font:700 17px/1.2 var(--font-text)}.gl .dt{display:block;margin:4px 0 7px;font:500 14.5px/1.35 var(--font-text);color:var(--verde-2)}.gl .mate-bar p{font-size:17px}
+.arma-card{order:9;grid-column:auto;margin-top:4px;padding:16px;border-radius:8px;background:var(--verde);box-shadow:none;color:#fff}.arma-card b{font:700 17px/1.2 var(--font-text)}.arma-card small{font:500 14.5px/1.35 var(--font-text)}.arma-card i{background:var(--papel);width:38px;height:38px;font-size:22px}
+#s-acc .mate>img{aspect-ratio:1;object-position:50% 58%}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--linea);font:500 15px/1.5 var(--font-text)}footer p{margin:0 0 4px}footer a,footer button{color:var(--verde);font:600 15px var(--font-text);text-decoration:underline;text-underline-offset:3px;border:0;background:none;padding:12px 12px 12px 0;cursor:pointer;display:inline-block}
+.dock,.dock.glass{left:0;right:0;bottom:0;max-width:none;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--linea);border-radius:0;background:var(--papel);justify-content:center}
+.btn,.dock .btn{border-radius:7px;box-shadow:none;font:700 16.5px var(--font-text);min-height:50px}.dock .btn{max-width:520px}.btn:active{transform:none;background:#143628}
+:is(.mate,.hp,.arma-card):active{opacity:.82}
+/* hojas de pedido */
+dialog::backdrop{background:#0c2e2299;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sheet-in{background:var(--papel);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:14px 14px 0 0;box-shadow:none}
+.cerrar,.cerrar.glass{border:0;background:var(--papel)}.sh-foto,.cb-foto,.linea>img,.mates img,.piezas img,.thumb,.thumb img{border-radius:7px;box-shadow:none}
+.sh-t h2,.info h2,.cb h2,.ped h2{font:800 25px/1.08 var(--font-display);letter-spacing:-.02em}.sh-t .chip{padding:0;border:0;background:none;font:600 14.5px var(--font-text)}
+.pill,.pill-out,.cant,.piezas,.lista,.faq,.pagobox,.mates label,.grab-texto input,.pagobox .cop{border-radius:8px;background:#fff;border:1.5px solid var(--linea);box-shadow:none}
+.pill-out .pill-t,.cant-l{font:600 16.5px var(--font-text)}.pill-p,.pill-m{font:700 18px var(--font-text)}.pill{min-height:70px}.pill-out{min-height:52px}.tot-p{font:800 30px/1 var(--font-display);letter-spacing:-.02em}
+.opc input:checked+.pill,.grab input:checked+.pill-out{background:var(--verde);color:#fff;border-color:var(--verde);box-shadow:none}.mates input:checked+label{background:var(--menta);border-color:var(--verde)}
+.box{border-radius:5px}.oferta{border-radius:4px;font:600 13px/1.5 var(--font-text)}.piezas em,.linea-t b,.paso,.lista b,summary{font-family:var(--font-text)}.lista .n{background:var(--menta);box-shadow:none;font:700 15px var(--font-text)}.pie{background:var(--papel)}
+.cant button,.linea-f button:not(.quitar){border-radius:7px}
+@media(min-width:760px){.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;height:min(60vh,520px);padding-left:max(16px,calc(50% - 564px))}.hero::before{display:none}.hero>img{inset:0 0 0 auto;width:50%;object-position:50% 62%}.ht{padding:0 32px 90px 0}.ht p{font-size:19px}.hp{left:max(16px,calc(50% - 564px));right:auto;bottom:44px;width:340px}
+.bar>img{width:60px}.seg{display:flex;gap:30px;margin-inline:0;padding:0}h2{font-size:32px}main section{padding-top:44px}
+#s-stock .g,.g3{grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 20px}#s-stock .g .mate,.g3 .mate,#s-stock .g .mate:nth-child(n),.g3 .mate:nth-child(n){grid-column:auto}#s-stock .mate:nth-child(n)>img,.g3 .mate:nth-child(n)>img{aspect-ratio:4/5}:is(#s-stock,.g3) .mate:nth-child(n) h3,:is(#s-stock,.g3) .mate:nth-child(n) p{font-size:16px}
+#s-acc .g{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.gl{grid-template-columns:1fr 1fr;column-gap:36px}.arma-card{grid-column:1/-1}
+.dock,.dock.glass{left:auto;right:28px;bottom:24px;padding:0;border:0;background:none}.dock .btn{padding:0 28px;box-shadow:0 6px 20px #0c2e2255}.sheet-in{border-radius:12px}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Store", "name": "Remé Mate", "description": "Mates y accesorios. Envíos a todo el país.", "address": {"@type": "PostalAddress", "addressLocality": "Avellaneda", "addressRegion": "Buenos Aires", "addressCountry": "AR"}, "areaServed": "Argentina", "sameAs": ["https://www.instagram.com/reme.mate/"]}
 </script>
+
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-
 <div class="app">
-<header class="wrap top">
-  <img class="logo" src="img/logo-reme-mate.webp" width="560" height="682" alt="Remé Mate" fetchpriority="high" decoding="async">
-  <div class="top-t">
-    <h1>Reservá o encargá tu mate.</h1>
-    <p class="lead">Tradición que nos une.</p>
-  </div>
-  <div class="ig-row"><a class="ig glass" href="https://www.instagram.com/reme.mate/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@reme.mate</a><span class="envio glass">Envíos a todo el país</span></div>
-</header>
+<header class="bar"><img src="img/logo-reme-mate.webp" width="560" height="682" alt="Remé Mate" decoding="async"><nav aria-label="Secciones"><button type="button" data-info>Cómo funciona</button><a href="regalo.html">Regalar</a><a class="igl" href="https://www.instagram.com/reme.mate/" target="_blank" rel="noopener" aria-label="Instagram de Remé Mate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></nav></header>
+<section class="hero"><img src="img/mate-torpedo-negro-1-1000.webp" width="1000" height="1315" alt="Mate torpedo negro apoyado en un muelle, con la laguna atrás" fetchpriority="high"><div class="ht"><h1>Reservá o encargá tu mate</h1><p>Envíos a todo el país o retiro en Avellaneda.</p></div><button type="button" class="hp" data-open="torpedo-negro" id="hp"><span><b>Torpedo negro</b><em id="hpp"></em></span><i>Verlo</i></button></section>
 <main class="wrap">
-  <h2 class="sr">Mates</h2>
-  <div class="cats" role="group" aria-label="Categorías">
-    <button type="button" class="fchip glass cat" data-c="" aria-pressed="true">Todos</button>
-    <button type="button" class="fchip glass cat" data-c="combo" aria-pressed="false">Combos</button>
-    <button type="button" class="fchip glass cat" data-c="imperial" aria-pressed="false">Imperiales</button>
-    <button type="button" class="fchip glass cat" data-c="camionero" aria-pressed="false">Camioneros</button>
-    <button type="button" class="fchip glass cat" data-c="ranchero" aria-pressed="false">Ranchero</button>
-    <button type="button" class="fchip glass cat" data-c="criollo" aria-pressed="false">Criollo</button>
-    <button type="button" class="fchip glass cat" data-c="torpedo" aria-pressed="false">Torpedo</button>
-    <button type="button" class="fchip glass cat" data-c="bombilla" aria-pressed="false">Bombillas</button>
-    <button type="button" class="fchip glass cat" data-c="termo" aria-pressed="false">Termos</button>
-    <button type="button" class="fchip glass cat" data-c="matera" aria-pressed="false">Materas</button>
-  </div>
-  <div class="tools">
-    <label class="sr" for="ord">Ordenar</label>
-    <select id="ord" class="sel glass"><option value="dest">Destacados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select>
-    <button type="button" class="fchip glass" data-f="stock" aria-pressed="false">En stock</button>
-    <button type="button" class="fchip glass" data-f="encargo" aria-pressed="false">Por encargo</button>
-  </div>
-  <div class="grid">
+  <div class="seg" role="group" aria-label="Qué ver"><button type="button" data-s="" aria-pressed="true">Todo</button><button type="button" data-s="stock" aria-pressed="false">En stock</button><button type="button" data-s="combo" aria-pressed="false">Combos</button><button type="button" data-s="acc" aria-pressed="false">Accesorios</button></div>
+  <section id="s-stock"><h2>En stock</h2><p class="bj">Los tenemos ahora. Lo comprás y lo separamos.</p><div class="g g2"></div></section>
+  <section id="s-encargo"><h2>Por encargo</h2><p class="bj">Los pedimos para vos con una seña del 50%.</p><div class="g g3"></div></section>
+  <section id="s-combo"><h2>Combos</h2><p class="bj">Salen menos que comprar cada cosa por separado.</p><div class="g gl"></div></section>
+  <section id="s-acc"><h2>Bombillas, termo y matera</h2><div class="g g2"></div></section>
+  <footer><p>Pagás por transferencia, o en efectivo si retirás en persona.</p><p><a href="https://www.instagram.com/reme.mate/" target="_blank" rel="noopener">@reme.mate</a> <button type="button" data-info>Cómo funciona</button></p></footer>
+  <div class="grid" hidden>
     <button type="button" class="arma-card" id="arma-card"><span><b>Armá tu combo</b><small>El mate que quieras con bombilla y termo. Ahorrás desde $3.998.</small></span><i aria-hidden="true">+</i></button>
     <a class="mate mate--link prod combo" data-cat="combo" style="--i:0;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Completo%20(mate%20camionero%20algarrobo%2C%20bombilla%20pico%20de%20loro%2C%20termo%20de%201%20litro%20y%20matera%20de%20eco%20cuero)%20a%20%2472.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" data-combo="completo" aria-label="Combo Completo: mate camionero algarrobo, bombilla pico de loro, termo de 1 litro y matera de eco cuero, $72.999. Ver combo">
       <img src="img/combo-completo-c-640.jpg" srcset="img/combo-completo-c-640.jpg 640w, img/combo-completo-c-1000.jpg 1050w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1050" height="1000" alt="Combo Completo: mate camionero algarrobo, bombilla pico de loro, termo de 1 litro y matera de eco cuero" decoding="async">
       <span class="chip glass glass--foto">4 piezas</span>
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
-      <div class="mate-bar"><h3>Combo Completo</h3><p>$72.999 <small>4 piezas</small></p></div>
+      <div class="mate-bar"><h3>Combo Completo</h3><span class="dt">Mate camionero algarrobo, bombilla, termo y matera</span><p>$72.999 <small>4 piezas</small></p></div>
     </a>
     <a class="mate mate--link prod combo" data-cat="combo" style="--i:1;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Cebador%20(mate%20camionero%20algarrobo%2C%20bombilla%20pico%20de%20loro%20y%20termo%20de%201%20litro)%20a%20%2449.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" data-combo="cebador" aria-label="Combo Cebador: mate camionero algarrobo, bombilla pico de loro y termo de 1 litro, $49.999. Ver combo">
       <img src="img/combo-cebador-c-640.jpg" srcset="img/combo-cebador-c-640.jpg 640w, img/combo-cebador-c-1000.jpg 1050w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1050" height="1000" alt="Combo Cebador: mate camionero algarrobo, bombilla pico de loro y termo de 1 litro" decoding="async">
       <span class="chip glass glass--foto">3 piezas</span>
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
-      <div class="mate-bar"><h3>Combo Cebador</h3><p>$49.999 <small>3 piezas</small></p></div>
+      <div class="mate-bar"><h3>Combo Cebador</h3><span class="dt">Mate camionero algarrobo, bombilla y termo</span><p>$49.999 <small>3 piezas</small></p></div>
     </a>
     <a class="mate mate--link prod combo" data-cat="combo" style="--i:2;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Premium%20(mate%20imperial%20animal%20print%2C%20bombill%C3%B3n%20de%20alpaca%20y%20bronce%2C%20termo%20de%201%20litro%20y%20matera%20de%20eco%20cuero)%20a%20%24104.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" data-combo="premium" aria-label="Combo Premium: mate imperial animal print, bombillón de alpaca y bronce, termo de 1 litro y matera de eco cuero, $104.999. Ver combo">
       <img src="img/combo-premium-animal-c-640.jpg" srcset="img/combo-premium-animal-c-640.jpg 640w, img/combo-premium-animal-c-1000.jpg 1050w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1050" height="1000" alt="Combo Premium: mate imperial animal print, bombillón de alpaca y bronce, termo de 1 litro y matera de eco cuero" decoding="async">
       <span class="chip glass glass--foto">4 piezas</span>
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
-      <div class="mate-bar"><h3>Combo Premium</h3><p>$104.999 <small>4 piezas</small></p></div>
+      <div class="mate-bar"><h3>Combo Premium</h3><span class="dt">Mate imperial animal print, bombillón, termo y matera</span><p>$104.999 <small>4 piezas</small></p></div>
     </a>
     <a class="mate mate--link prod combo" data-cat="combo" style="--i:3;--d:5.4s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate!%20Quiero%20el%20Combo%20Para%20Llevar%20(termo%20de%201%20litro%20y%20matera%20de%20eco%20cuero)%20a%20%2440.999.%0A%0AMi%20nombre%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener" data-combo="llevar" aria-label="Combo Para Llevar: termo de 1 litro y matera de eco cuero, $40.999. Ver combo">
       <img src="img/combo-para-llevar-c-640.jpg" srcset="img/combo-para-llevar-c-640.jpg 640w, img/combo-para-llevar-c-1000.jpg 1050w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="1050" height="1000" alt="Combo Para Llevar: termo de 1 litro y matera de eco cuero" decoding="async">
       <span class="chip glass glass--foto">2 piezas</span>
       <span class="mate-cta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
-      <div class="mate-bar"><h3>Combo Para Llevar</h3><p>$40.999 <small>2 piezas</small></p></div>
+      <div class="mate-bar"><h3>Combo Para Llevar</h3><span class="dt">Termo de 1 litro y matera</span><p>$40.999 <small>2 piezas</small></p></div>
     </a>
       <article class="mate" tabindex="0" role="group" data-id="torpedo-negro" data-stock="1" style="--i:0;--d:4.6s">
         <img src="img/mate-torpedo-negro-1-640.webp" srcset="img/mate-torpedo-negro-1-640.webp 640w, img/mate-torpedo-negro-1-1000.webp 1000w" sizes="(min-width:700px) 300px, calc(50vw - 22px)" width="640" height="842" alt="Mate torpedo negro de cuero con tres patas y boca de acero" decoding="async">
@@ -678,7 +711,6 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
 </main>
 </div>
 <nav class="dock glass" aria-label="Tu pedido y ayuda">
-  <button type="button" class="sec" data-info>Cómo funciona</button>
   <a class="btn" id="d-wa" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Tengo%20una%20consulta%3A" target="_blank" rel="noopener">Escribinos</a>
   <button type="button" class="btn" id="d-ped" hidden>Tu pedido <span class="cuenta" id="d-n"></span> <span id="d-tot"></span></button>
 </nav>
@@ -696,7 +728,7 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
     <div class="faq">
       <details><summary>¿Hacen envíos? ¿Cuánto sale?</summary><p>Sí, enviamos a todo el país desde Avellaneda. Pasanos tu código postal y te decimos cuánto sale.</p><a class="btn btn--s" href="https://wa.me/5491173132525?text=Hola%20Rem%C3%A9%20Mate%21%20Quiero%20saber%20cu%C3%A1nto%20sale%20el%20env%C3%ADo%20de%20un%20mate.%0A%0AMate%20que%20me%20interesa%3A%0AMi%20localidad%20y%20c%C3%B3digo%20postal%3A" target="_blank" rel="noopener">Consultar envío</a></details>
       <details><summary>¿Cómo se paga?</summary><p>Con transferencia, o en efectivo si retirás en persona. Si retirás un mate en stock, lo comprás en el momento. Si es con envío, primero te cotizamos el envío y te pasamos el total. Los encargos llevan una seña del 50%.</p></details>
-      <details><summary>¿Cuánto cuesta el grabado?</summary><p>$10.000, que se suman al precio del mate.</p></details>
+      <details><summary>¿Cuánto cuesta el grabado?</summary><p>$10.000, que se suman al precio del mate. <a href="grabado.html">Mirá cómo queda</a>.</p></details>
       <details><summary>¿Lo venden ya curado?</summary><p>Sí, en todos los mates: $5.000, que se suman al precio. El curado lleva unos días, así que coordinamos la entrega.</p></details>
       <details><summary>¿Cómo curo un mate de madera?</summary>
         <ol class="lista lista--c">
@@ -872,6 +904,11 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
 (function(){
   var root=document.documentElement; root.classList.add('js');
   var WA='5491173132525', M={"criollo": {"nombre": "Criollo", "solo": 22999, "combo": 32999, "stock": false, "v": [{"label": "", "nombre": "Criollo", "solo": 22999, "combo": 32999, "stock": false, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-criollo-1-640.webp", "srcset": "img/mate-criollo-1-640.webp 640w, img/mate-criollo-1-1000.webp 1000w", "thumb": "img/mate-criollo-1-160.webp", "alt": "Mate criollo de madera con funda de cuero y costura cruzada, con bombilla de acero"}]}, "camionero-algarrobo": {"nombre": "Camionero algarrobo", "solo": 22999, "combo": 31999, "stock": true, "v": [{"label": "", "nombre": "Camionero algarrobo", "solo": 22999, "combo": 31999, "stock": true, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-camionero-algarrobo-nuevo-sin-texto-640.jpg", "srcset": "img/mate-camionero-algarrobo-nuevo-sin-texto-640.jpg 640w", "thumb": "img/mate-camionero-algarrobo-nuevo-sin-texto-160.jpg", "alt": "Mate camionero de algarrobo con virola de acero"}]}, "camionero-negro": {"nombre": "Camionero negro", "solo": 25999, "combo": 34999, "stock": false, "v": [{"label": "", "nombre": "Camionero negro", "solo": 25999, "combo": 34999, "stock": false, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-camionero-negro-1-640.webp", "srcset": "img/mate-camionero-negro-1-640.webp 640w, img/mate-camionero-negro-1-1000.webp 1000w", "thumb": "img/mate-camionero-negro-1-160.webp", "alt": "Mate camionero negro de cuero con patas y boca de acero"}]}, "torpedo-negro": {"nombre": "Torpedo negro", "solo": 30999, "combo": 40999, "stock": true, "v": [{"label": "", "nombre": "Torpedo negro", "solo": 30999, "combo": 40999, "stock": true, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-torpedo-negro-1-640.webp", "srcset": "img/mate-torpedo-negro-1-640.webp 640w, img/mate-torpedo-negro-1-1000.webp 1000w", "thumb": "img/mate-torpedo-negro-1-160.webp", "alt": "Mate torpedo negro de cuero con tres patas y boca de acero"}]}, "imperial": {"nombre": "Imperial acero", "solo": 28999, "combo": 38999, "stock": false, "v": [{"label": "", "nombre": "Imperial acero", "solo": 28999, "combo": 38999, "stock": false, "vendido": false, "nota": "Fleje y virola de acero."}], "imgs": [{"src": "img/mate-imperial-acero-1-sin-texto-640.jpg", "srcset": "img/mate-imperial-acero-1-sin-texto-640.jpg 640w, img/mate-imperial-acero-1-sin-texto-1000.jpg 1000w", "thumb": "img/mate-imperial-acero-1-sin-texto-160.jpg", "alt": "Mate imperial negro con fleje y virola de acero"}]}, "imperial-clasico": {"nombre": "Imperial clásico", "solo": 24999, "combo": 35999, "stock": false, "v": [{"label": "", "nombre": "Imperial clásico", "solo": 24999, "combo": 35999, "stock": false, "vendido": false, "nota": "Fleje de alpaca."}], "imgs": [{"src": "img/mate-imperial-clasico-1-sin-texto-640.jpg", "srcset": "img/mate-imperial-clasico-1-sin-texto-640.jpg 640w", "thumb": "img/mate-imperial-clasico-1-sin-texto-160.jpg", "alt": "Mate imperial de madera con fleje de alpaca y piedras"}]}, "imperial-calabaza": {"nombre": "Imperial calabaza", "solo": 33999, "combo": 44999, "stock": true, "v": [{"label": "", "nombre": "Imperial calabaza", "solo": 33999, "combo": 44999, "stock": true, "vendido": false, "nota": "Calabaza con fleje de alpaca y virola de acero."}], "imgs": [{"src": "img/mate-imperial-calabaza-1-sin-texto-640.jpg", "srcset": "img/mate-imperial-calabaza-1-sin-texto-640.jpg 640w", "thumb": "img/mate-imperial-calabaza-1-sin-texto-160.jpg", "alt": "Mate imperial de calabaza negra con fleje de alpaca y virola de acero"}]}, "imperial-animal": {"nombre": "Imperial animal print", "solo": 43999, "combo": 54999, "stock": true, "v": [{"label": "", "nombre": "Imperial animal print", "solo": 43999, "combo": 54999, "stock": true, "vendido": false, "nota": "Animal print con fleje de alpaca."}], "imgs": [{"src": "img/mate-imperial-animal-1-sin-texto-640.jpg", "srcset": "img/mate-imperial-animal-1-sin-texto-640.jpg 640w", "thumb": "img/mate-imperial-animal-1-sin-texto-160.jpg", "alt": "Mate imperial animal print con fleje grabado y piedra turquesa"}]}, "ranchero": {"nombre": "Ranchero", "solo": 33999, "combo": 44999, "stock": false, "v": [{"label": "", "nombre": "Ranchero", "solo": 33999, "combo": 44999, "stock": false, "vendido": false, "nota": ""}], "imgs": [{"src": "img/mate-ranchero-1-sin-texto-640.jpg", "srcset": "img/mate-ranchero-1-sin-texto-640.jpg 640w", "thumb": "img/mate-ranchero-1-sin-texto-160.jpg", "alt": "Mate ranchero de madera con base pintada de blanco"}]}, "camionero-laqueado": {"nombre": "Camionero laqueado", "solo": 24999, "combo": 35999, "stock": true, "v": [{"label": "", "nombre": "Camionero laqueado", "solo": 24999, "combo": 35999, "stock": true, "vendido": false, "nota": "Algarrobo laqueado."}], "imgs": [{"src": "img/mate-laqueado-1-sin-texto-640.jpg", "srcset": "img/mate-laqueado-1-sin-texto-640.jpg 640w", "thumb": "img/mate-laqueado-1-sin-texto-160.jpg", "alt": "Mate camionero laqueado de algarrobo con virola de acero"}, {"src": "img/mate-laqueado-2-sin-texto-640.jpg", "srcset": "img/mate-laqueado-2-sin-texto-640.jpg 640w", "thumb": "img/mate-laqueado-2-sin-texto-160.jpg", "alt": "Mate camionero laqueado de algarrobo, otra foto"}]}}, GRAB=10000, CURADO=5000, ALIAS='reme.mate', SENIA=0.5;
+  /* Stock desde la planilla de Google "Stock Remé Mate (web)". Si no se puede leer, queda lo escrito acá. */
+  var HOJA='1nOR2G-jOZ05muFoC_Yg953cXgQDWpKcjULpBcwn96YY', KST='rm_stock_v1';
+  function normS(s){return String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');}
+  function ponerStock(o){var n=0;Object.keys(M).forEach(function(id){var x=o&&o[normS(M[id].nombre)];if(typeof x==='boolean'&&M[id].stock!==x){n++;M[id].stock=x;M[id].v.forEach(function(v){v.stock=x;});}});return n;}
+  try{ponerStock(JSON.parse(localStorage.getItem(KST)||'null'));}catch(x){}
   var dlg=document.getElementById('sheet'), cur=null, curId='', vi=0;
   function fmt(n){return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
   function money(n){return n===null?'A confirmar':fmt(n);}
@@ -936,53 +973,38 @@ dialog.abierto .sheet-in{opacity:1;transform:none}
   document.querySelectorAll('.mate[data-id]').forEach(function(card){
     var m=M[card.dataset.id], v=m.v[0];
     card.querySelector('.chip').innerHTML='<i class="dot '+(v.stock?'dot--si':'dot--no')+'"></i>'+(v.stock?'En stock':'Por encargo');
-    card.querySelector('.mate-bar p').textContent='Desde '+fmt(m.solo);
+    card.querySelector('.mate-bar p').textContent=fmt(m.solo);
     card.addEventListener('click',function(){abrir(card.dataset.id);});
     card.addEventListener('keydown',function(e){if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrir(card.dataset.id);}});
   });
 
-  var grid=document.querySelector('.grid'), ord=document.getElementById('ord'), filtro=null, cat=null;
-  function catDe(id){return id.indexOf('imperial')===0?'imperial':(id.indexOf('camionero')===0?'camionero':id.split('-')[0]);}
-  var cards=[].slice.call(grid.querySelectorAll('.mate[data-id]')), tiles=[].slice.call(grid.querySelectorAll('.mate--link'));
-  cards.forEach(function(c,i){c._i=i;});
+  var grid=document.querySelector('.grid'), ver='';
+  var cards=[].slice.call(grid.querySelectorAll('.mate[data-id]')), tiles=[].slice.call(grid.querySelectorAll('.mate--link')), arma=document.getElementById('arma-card');
+  function caja(n){return document.querySelector('#s-'+n+' .g');}
   function aplicar(){
-    var o=ord.value;
-    var arr=cards.slice().sort(function(a,b){
-      var pa=M[a.dataset.id].solo, pb=M[b.dataset.id].solo;
-      if(o==='menor'&&pa!==pb)return pa-pb;
-      if(o==='mayor'&&pa!==pb)return pb-pa;
-      return a._i-b._i;
-    });
-    arr.forEach(function(c,k){
-      c.style.setProperty('--i',Math.min(k,5));
-      var st=M[c.dataset.id].v[0].stock;
-      var catOk=!cat||catDe(c.dataset.id)===cat;
-      c.hidden=!catOk||(!!filtro&&((filtro==='stock')!==st));
-      grid.appendChild(c);
-    });
-    tiles.forEach(function(t){t.hidden=(!!cat&&t.dataset.cat!==cat)||filtro==='encargo';grid.appendChild(t);});
-    [].slice.call(grid.querySelectorAll('.combo')).reverse().forEach(function(c){grid.insertBefore(c,grid.firstChild);});
-    var ac2=document.getElementById('arma-card'); ac2.hidden=(!!cat&&cat!=='combo')||filtro==='encargo'; grid.insertBefore(ac2,grid.firstChild);
-    var ap=document.querySelector('.app'); if(ap)ap.scrollTop=0;
+    cards.slice().sort(function(a,b){return M[a.dataset.id].solo-M[b.dataset.id].solo;}).forEach(function(c){caja(M[c.dataset.id].v[0].stock?'stock':'encargo').appendChild(c);});
+    caja('combo').appendChild(arma);
+    tiles.forEach(function(t){caja(t.classList.contains('combo')?'combo':'acc').appendChild(t);});
+    ['stock','encargo','combo','acc'].forEach(function(n){var x=document.getElementById('s-'+n);x.hidden=(!!ver&&ver!==n)||!x.querySelector('.g').children.length;});
+    var h=M['torpedo-negro'].v[0];document.getElementById('hpp').textContent=(h.stock?'En stock, ':'Por encargo, ')+fmt(M['torpedo-negro'].solo);
   }
-  ord.addEventListener('change',aplicar);
-  document.querySelectorAll('.tools .fchip').forEach(function(b){
-    b.addEventListener('click',function(){
-      var on=b.getAttribute('aria-pressed')==='true';
-      document.querySelectorAll('.tools .fchip').forEach(function(x){x.setAttribute('aria-pressed','false');});
-      filtro=on?null:b.dataset.f; if(!on)b.setAttribute('aria-pressed','true');
-      aplicar();
-    });
-  });
-  document.querySelectorAll('.cats .cat').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.querySelectorAll('.cats .cat').forEach(function(x){x.setAttribute('aria-pressed','false');});
-      b.setAttribute('aria-pressed','true');
-      cat=b.dataset.c||null;
-      aplicar();
-    });
-  });
-
+  function chips(){document.querySelectorAll('.mate[data-id]').forEach(function(c){var s=M[c.dataset.id].v[0].stock;c.querySelector('.chip').innerHTML='<i class="dot '+(s?'dot--si':'dot--no')+'"></i>'+(s?'En stock':'Por encargo');});}
+  function leerStock(){
+    if(!window.fetch)return;
+    fetch('https://docs.google.com/spreadsheets/d/'+HOJA+'/gviz/tq?tqx=out:csv&sheet=&headers=1',{credentials:'omit'}).then(function(r){return r.ok?r.text():'';}).then(function(csv){
+      var o={},n=0;
+      csv.split(/\r?\n/).slice(1).forEach(function(l){var m=l.match(/^"([^"]*)","([^"]*)"/);if(!m)return;var e=normS(m[2]),v=e.indexOf('enstock')===0||e==='si'?true:(e.indexOf('porencargo')===0||e==='no'||e==='vendido'?false:null);if(v!==null){o[normS(m[1])]=v;n++;}});
+      if(!n)return;
+      try{localStorage.setItem(KST,JSON.stringify(o));}catch(x){}
+      if(ponerStock(o)&&!document.querySelector('dialog[open]')){var ap=document.querySelector('.app'),y=ap?ap.scrollTop:0;chips();aplicar();if(ap)ap.scrollTop=y;}
+    }).catch(function(){});
+  }
+  aplicar(); setTimeout(leerStock,0);
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    ver=b.dataset.s; document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); aplicar();
+    var ap=document.querySelector('.app'), seg=document.querySelector('.seg'); if(ap.scrollTop>seg.offsetTop)ap.scrollTop=seg.offsetTop;
+  });});
+  document.getElementById('hp').addEventListener('click',function(){abrir('torpedo-negro');});
   // accesorios y combos
   var P={pico:{nombre:'Bombilla pico de loro',detalle:'Acero inoxidable',precio:10999,img:'img/bombilla-pico-loro-640.jpg'},
     bombillon:{nombre:'Bombillón',detalle:'Alpaca y bronce',precio:24999,img:'img/bombillon-640.jpg'},
